@@ -1,0 +1,53 @@
+name: Task
+description: A piece of planned work with a clear "done when"
+labels: ["type:task"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [harness, verifier, corpus, security, submission]
+    validations:
+      required: true
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Milestone
+      options:
+        - "M0 Setup and Gate 1 (04:00 IST)"
+        - "M1 Core engine (10:00 IST)"
+        - "M2 Integration and Gate 2 (13:59 IST)"
+        - "M3 Benchmark, polish, freeze (17:59 IST)"
+        - "M4 Submission pack and upload (20:59 IST)"
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec IDs
+      placeholder: FR-05, NFR-01
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Acceptance criteria
+      description: Testable. Copy the Given/When/Then from the spec where possible.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer
+  - type: markdown
+    attributes:
+      value: |
+        **Definition of done:** tests pass in CI · FR ID in the PR · every number labelled · docs updated · no AI co-author trailer.

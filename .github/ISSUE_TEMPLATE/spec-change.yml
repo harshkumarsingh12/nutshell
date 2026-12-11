@@ -1,0 +1,31 @@
+name: Spec change
+description: Propose a change to the constitution, a requirement, or a contract
+labels: ["type:docs"]
+body:
+  - type: input
+    id: ids
+    attributes:
+      label: Affected IDs
+      placeholder: FR-06, contracts/verdict.json
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What did we learn that the spec did not know? Link evidence.
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Invariants
+      options:
+        - label: This does not weaken I1-I5 in specs/constitution.md (or it says so and explains why)
+          required: true

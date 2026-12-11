@@ -1,0 +1,29 @@
+name: Bug
+description: Nutshell itself does something the spec says it should not
+labels: ["type:bug"]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Spec ID it violates
+      placeholder: FR-03
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the spec says should happen
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Exact commands (bun ...), commit SHA, and the artifact JSON if relevant. Remove tokens and keys.
+      render: shell
+    validations:
+      required: true

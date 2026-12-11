@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Feature spec (the arbiter)
+    url: https://github.com/harshkumarsingh12/nutshell/blob/main/specs/001-nutshell/spec.md
+    about: Requirements FR-01..12 and NFR-01..07. Read it before filing a behaviour bug.
+  - name: Constitution
+    url: https://github.com/harshkumarsingh12/nutshell/blob/main/specs/constitution.md
+    about: The invariants that outrank every spec and deadline.
+  - name: Security report
+    url: https://github.com/harshkumarsingh12/nutshell/security/advisories/new
+    about: Report vulnerabilities privately.

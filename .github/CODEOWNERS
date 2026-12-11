@@ -1,0 +1,34 @@
+# Review routing. The last matching line wins.
+#
+#   Harsh    @harshkumarsingh12  lead: agent, scripts, specs, CI, TrueForge setup
+#   Sumedha  @sumedhag28         signature, reduction, skills, baseline
+#   Sikruti  @hoursgotviral-dev  corpus, flake stats, brief, benchmark, submission docs
+#   Sristee  @srshriv            guard, bisect, sandbox hardening, security
+#
+# CODEOWNERS ignores people who have not accepted their invite yet. Check with:
+#   gh api repos/harshkumarsingh12/nutshell/collaborators --jq '.[].login'
+
+*                         @harshkumarsingh12
+
+# ── Proof engine ──────────────────────────────────────────────────────
+/core/                    @sumedhag28 @hoursgotviral-dev
+/core/src/bisect-runner.ts @srshriv
+/core/src/runner.ts       @srshriv
+
+# ── guard and repo infrastructure ─────────────────────────────────────
+/guard/                   @srshriv @harshkumarsingh12
+/.github/                 @srshriv @harshkumarsingh12
+/.githooks/               @srshriv @harshkumarsingh12
+/SECURITY.md              @srshriv
+/docs/threat-model.md     @srshriv
+
+# ── Agent, scripts, specs ─────────────────────────────────────────────
+/agent/                   @harshkumarsingh12
+/scripts/                 @harshkumarsingh12
+/specs/                   @harshkumarsingh12
+/skills/                  @sumedhag28 @harshkumarsingh12
+/skills/flake-confidence/ @hoursgotviral-dev @harshkumarsingh12
+
+# ── Benchmark and submission ──────────────────────────────────────────
+/benchmark/               @hoursgotviral-dev
+/docs/submission/         @hoursgotviral-dev
