@@ -18,10 +18,66 @@ export interface RunOptions {
   env?: Record<string, string>;
 }
 
+const isLinux = process.platform === "linux";
+
 /**
- * NFR-01: run one candidate via `Bun.spawn` in its own process group, wrapped in `prlimit --as`
- * (or `ulimit -v`) for the memory cap. On timeout, kill the whole group and return `timedOut: true`.
+ * Linux: `setsid` puts the candidate in its own process group so a timeout can kill every descendant;
+ * `prlimit --as` (or `ulimit -v` when prlimit is missing) caps its address space.
+ * Elsewhere (local dev on macOS/Windows) the command runs as is: no memory cap, tree-kill on timeout.
  */
-export async function runCandidate(_cmd: string[], _opts: RunOptions): Promise<RunResult> {
-  throw new Error("not implemented: NFR-01");
+export function wrapCommand(cmd: string[], memoryMb: number): string[] {
+  if (!isLinux) return cmd;
+  const bytes = memoryMb * 1024 * 1024;
+  if (Bun.which("prlimit")) return ["setsid", "prlimit", `--as=${bytes}`, "--", ...cmd];
+  return ["setsid", "sh", "-c", `ulimit -v ${memoryMb * 1024}; exec "$@"`, "sh", ...cmd];
+}
+
+function killTree(pid: number): void {
+  if (process.platform === "win32") {
+    Bun.spawnSync(["taskkill", "/T", "/F", "/PID", String(pid)]);
+    return;
+  }
+  try {
+    process.kill(isLinux ? -pid : pid, "SIGKILL"); // negative pid = the whole process group (setsid)
+  } catch {
+    // already gone
+  }
+}
+
+/** NFR-01: run one candidate with a wall-clock timeout and a memory cap; on timeout kill the whole tree. */
+export async function runCandidate(cmd: string[], opts: RunOptions): Promise<RunResult> {
+  const timeoutMs = opts.timeoutMs ?? RUN_TIMEOUT_MS;
+  const start = performance.now();
+  const proc = Bun.spawn(wrapCommand(cmd, opts.memoryMb ?? RUN_MEMORY_MB), {
+    cwd: opts.cwd,
+    env: { ...process.env, ...opts.env },
+    stdin: "ignore",
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    killTree(proc.pid);
+  }, timeoutMs);
+  const [stdout, stderr] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text()]);
+  await proc.exited;
+  clearTimeout(timer);
+  return {
+    exitCode: timedOut ? null : proc.exitCode,
+    signal: timedOut ? "SIGKILL" : proc.signalCode == null ? null : String(proc.signalCode),
+    timedOut,
+    stdout,
+    stderr,
+    durationMs: Math.round(performance.now() - start),
+  };
+}
+
+/**
+ * Split a command line on spaces, honouring double quotes, and substitute `{input}`.
+ * Deliberately no shell: no pipes, globs or variables.
+ */
+export function parseCommand(line: string, vars: Record<string, string> = {}): string[] {
+  const parts = line.match(/"[^"]*"|\S+/g) ?? [];
+  return parts.map((p) => p.replace(/^"(.*)"$/, "$1").replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m));
 }
