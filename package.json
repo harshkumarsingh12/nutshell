@@ -1,0 +1,22 @@
+{
+  "name": "nutshell",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "core",
+    "guard"
+  ],
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test",
+    "setup": "bun scripts/setup.ts",
+    "contracts": "bun core/src/contracts.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}
