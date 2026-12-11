@@ -1,0 +1,29 @@
+{
+  "name": "nutshell",
+  "description": "Shrinks a huge crashing input to a minimal reproducer with the same failure signature, bisects to the culprit commit, bounds flakiness, and posts a verified brief only after human approval.",
+  "manifest": {
+    "model": { "type": "fixed", "name": "TBD-at-gate-1-free-open-model" },
+    "instructions": "<injected from agent/instructions.md by scripts/bootstrap-trueforge.ts>",
+    "mcp_servers": [
+      { "name": "github", "enable_tools": ["@read-only"] },
+      {
+        "name": "guard",
+        "enable_tools": ["post_verified_report", "get_live_head"],
+        "preload": true,
+        "require_approval_for_tools": ["post_verified_report"]
+      }
+    ],
+    "skills": [{ "name": "failure-signature" }, { "name": "slippage-guarded-shrink" }, { "name": "flake-confidence" }],
+    "config": {
+      "sandbox": { "enabled": true, "environment_name": "nutshell-env" },
+      "dynamic_sub_agents": { "enabled": true },
+      "context_management": {
+        "compaction": { "enabled": true },
+        "large_tool_response": { "enabled": true }
+      },
+      "memory": { "enabled": false },
+      "web_search": { "enabled": false },
+      "iteration_limit": 256
+    }
+  }
+}
