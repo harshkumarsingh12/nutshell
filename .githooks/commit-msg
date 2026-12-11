@@ -1,0 +1,7 @@
+#!/usr/bin/env bun
+// NFR-06: reject AI co-author trailers and "generated with" lines. Enabled by `bun scripts/setup.ts`.
+const res = Bun.spawnSync([process.execPath, "scripts/check-commit-msg.ts", "--file", Bun.argv[2] ?? ".git/COMMIT_EDITMSG"], {
+  stdout: "inherit",
+  stderr: "inherit",
+});
+process.exit(res.exitCode ?? 1);
