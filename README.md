@@ -56,6 +56,8 @@ Memory is deliberately not used.
 
 ## Try it
 
+Teammates: follow the step-by-step [setup guide](docs/SETUP.md) (macOS and Windows).
+
 Requirements: [Bun](https://bun.sh) ≥ 1.2 (repo pins `.bun-version`), Node ≥ 22.14 (only to run TrueForge), Python ≥ 3.10
 (only as the runtime of the buggy libraries under test).
 
@@ -106,7 +108,7 @@ Source of truth: [`benchmark/results_log.json`](benchmark/results_log.json). Tie
 
 ## Documentation
 
-[Spec](specs/001-nutshell/spec.md) · [Plan](specs/001-nutshell/plan.md) · [Data model](specs/001-nutshell/data-model.md) ·
+[Setup](docs/SETUP.md) · [Spec](specs/001-nutshell/spec.md) · [Plan](specs/001-nutshell/plan.md) · [Data model](specs/001-nutshell/data-model.md) ·
 [Threat model](docs/threat-model.md) · [ADRs](docs/adr/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## What this is not
