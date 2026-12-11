@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# outputs
+out/
+*.log
+coverage/
+
+# local agent settings
+.claude/
+
+# target runtimes (Python libraries under test)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
