@@ -1,14 +1,14 @@
-# Submission checklist (Gate 3, #29)
+# Submission checklist (Gate 3, #32)
 
 Code Relay 5.0 · IIT Bhubaneswar x TrueFoundry · Web2 track "Agentic AI & Automation" · Prototype tier.
 Deadline 12 Dec 2026 23:59 IST. Upload by 20:59 IST.
 
 ## Artifacts
 
-- [ ] Pitch deck PDF, ≤ 10 slides, ≤ 10 MB, official template (#26)
-- [ ] Agent Card PDF, 1 page, `AgentCard_<TeamName>.pdf`, word-for-word in sync with the deck (#27)
-- [ ] Demo video ≤ 3:00, link opens without login (#28)
-- [ ] Public GitHub repo URL, tag `v0.1.0-prototype` (#24)
+- [ ] Pitch deck PDF, ≤ 10 slides, ≤ 10 MB, official template (#29)
+- [ ] Agent Card PDF, 1 page, `AgentCard_<TeamName>.pdf`, word-for-word in sync with the deck (#30)
+- [ ] Demo video ≤ 3:00, link opens without login (#31)
+- [ ] Public GitHub repo URL, tag `v0.1.0-prototype` (#27)
 
 ## Rubric must-haves
 

@@ -67,7 +67,7 @@ cp .env.example .env            # fill in keys (see comments in the file)
 bun run lint && bun run typecheck && bun test
 bun core/src/cli.ts --help      # the proof engine CLI
 
-# Full agent (after Gate 1, issue #2):
+# Full agent (after Gate 1, issue #5):
 bunx @truefoundry/trueforge@latest   # TrueForge UI at http://localhost:8790
 bun guard/src/server.ts              # guard MCP at http://127.0.0.1:8800/mcp
 bun scripts/bootstrap-trueforge.ts --sha <pinned commit>

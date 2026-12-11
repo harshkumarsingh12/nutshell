@@ -1,4 +1,4 @@
-# Demo script (≤ 3:00, #28)
+# Demo script (≤ 3:00, #31)
 
 Harsh drives and records; Sikruti writes the final script and edits. Times are targets.
 

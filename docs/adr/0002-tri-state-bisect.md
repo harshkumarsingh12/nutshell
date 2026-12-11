@@ -25,7 +25,7 @@ more than one candidate, the status is `INCONCLUSIVE_SKIPPED` with the range, ne
 
 ## Consequences
 
-- Correct culprits on histories where the API moved. The slippage-trap bug (#19) shows the difference against the
+- Correct culprits on histories where the API moved. The slippage-trap bug (#22) shows the difference against the
   exit-code baseline (FR-12).
 - Bisect can end inconclusive. That is the honest outcome (I2).
 - A "good" commit is any clean exit, so a reproducer that silently stops exercising the code path looks good. Mitigation:

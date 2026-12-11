@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Config as code for TrueForge (issue #15). Reproduces the whole agent setup against a running TrueForge:
+ * Config as code for TrueForge (issue #18). Reproduces the whole agent setup against a running TrueForge:
  *
  *   bunx @truefoundry/trueforge@latest          # in another terminal
  *   bun guard/src/server.ts                     # in another terminal
@@ -9,7 +9,7 @@
  * Field names follow TrueForge's docs/openapi.json (checked 2026-12-12). Every step is an idempotent PUT where
  * the API offers one.
  *
- * TODO(#15), in order:
+ * TODO(#18), in order:
  *  1. PUT  /api/v1/settings/model-providers   free/open model provider from MODEL_PROVIDER_API_KEY (NFR-05)
  *  2. PUT  /api/v1/settings/sandbox-providers Daytona with DAYTONA_API_KEY
  *  3. PUT  /api/v1/sandbox-environments       manifest below: build script installs pinned Bun, clones this repo at
@@ -26,7 +26,7 @@
 export const REPO_URL = "https://github.com/harshkumarsingh12/nutshell";
 export const SKILLS = ["failure-signature", "slippage-guarded-shrink", "flake-confidence"] as const;
 
-/** Runtime egress allow-list. Gate 1 (#2) appends what is proven necessary and records build-only hosts. */
+/** Runtime egress allow-list. Gate 1 (#5) appends what is proven necessary and records build-only hosts. */
 export const DOMAIN_ALLOW_LIST = ["github.com", "codeload.github.com", "pypi.org", "files.pythonhosted.org"];
 
 export function buildScript(sha: string, bunVersion: string): string {
@@ -58,6 +58,6 @@ export function skillManifest(name: (typeof SKILLS)[number], sha: string) {
 }
 
 if (import.meta.main) {
-  console.error("not implemented: issue #15 (see the TODO list at the top of scripts/bootstrap-trueforge.ts)");
+  console.error("not implemented: issue #18 (see the TODO list at the top of scripts/bootstrap-trueforge.ts)");
   process.exit(2);
 }

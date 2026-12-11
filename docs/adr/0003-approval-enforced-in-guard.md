@@ -26,5 +26,5 @@ change before the call runs.
 ## Consequences
 
 - A human click cannot override a failed check (I3).
-- guard is the security-critical component and gets unit tests with a mocked GitHub (#14).
+- guard is the security-critical component and gets unit tests with a mocked GitHub (#17).
 - Comment + labels are not atomic in GitHub's API. guard deletes the comment if labelling fails.

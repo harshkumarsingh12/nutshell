@@ -94,7 +94,7 @@ non-isolated local runner and drop every isolation claim.
 - Runaway candidate: 15 s timeout + process-group kill (NFR-01).
 - GitHub outage: `out/fallback_brief.md` (FR-08).
 
-## Gate decisions to record (issue #2)
+## Gate decisions to record (issue #5)
 
 TrueForge under `bunx` (Bun or Node fallback); Bun inside the sandbox; MCP SDK web-standard transport on `Bun.serve`
 accepted by TrueForge at `http://localhost:8800/mcp`; hosts the build step needs.

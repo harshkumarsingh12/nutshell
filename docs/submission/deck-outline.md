@@ -1,4 +1,4 @@
-# Deck outline (≤ 10 slides, #26)
+# Deck outline (≤ 10 slides, #29)
 
 Use the official template. Every number carries a label. Mandatory slides are marked ★.
 
