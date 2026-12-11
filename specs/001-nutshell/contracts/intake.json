@@ -1,0 +1,50 @@
+{
+  "$id": "nutshell/intake.json",
+  "title": "intake",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+\\/[A-Za-z0-9._-]+$",
+      "description": "owner/name"
+    },
+    "issue_number": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "git commit SHA"
+    },
+    "payload_path": {
+      "type": "string"
+    },
+    "payload_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "payload_lines": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "repo",
+    "issue_number",
+    "head_sha",
+    "payload_path",
+    "payload_bytes",
+    "payload_lines",
+    "payload_sha256"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+{
+  "status": "DETERMINISTIC_PROVEN",
+  "culprit_trials": { "runs": 10, "exact_failures": 10 },
+  "parent_trials": { "runs": 10, "exact_failures": 0 },
+  "interval": null,
+  "fisher_p": { "value": 1.083e-5, "sided": "two" },
+  "notes": "SAMPLE FIXTURE, not a measurement"
+}

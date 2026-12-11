@@ -1,0 +1,8 @@
+{
+  "repo": "example-team/example-lib",
+  "issue_number": 1,
+  "bound_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reproducer_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "body_markdown": "## What fails\n...\nreproducer sha256: 2222222222222222222222222222222222222222222222222222222222222222",
+  "labels": ["nutshell:verified", "deterministic"]
+}

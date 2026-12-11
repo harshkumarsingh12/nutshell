@@ -1,0 +1,22 @@
+{
+  "repo": "example-team/example-lib",
+  "good_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bad_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "culprit_sha": "cccccccccccccccccccccccccccccccccccccccc",
+  "status": "FOUND",
+  "steps": [
+    {
+      "sha": "cccccccccccccccccccccccccccccccccccccccc",
+      "outcome": "bad",
+      "reason": "exact baseline signature",
+      "signature_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "outcome": "skip",
+      "reason": "ImportError: cannot import name 'parse_block'",
+      "signature_sha256": null
+    }
+  ],
+  "counts": { "good": 0, "bad": 1, "skip": 1 }
+}

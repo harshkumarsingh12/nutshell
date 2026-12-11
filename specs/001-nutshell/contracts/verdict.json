@@ -1,0 +1,154 @@
+{
+  "$id": "nutshell/verdict.json",
+  "title": "verdict",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "DETERMINISTIC_PROVEN",
+        "FLAKY_BOUNDED",
+        "CANNOT_REPRODUCE",
+        "STALE_APPROVAL_REJECTED",
+        "ENV_SETUP_BLOCKED"
+      ]
+    },
+    "culprit_trials": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "runs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "exact_failures": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "runs",
+            "exact_failures"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parent_trials": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "runs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "exact_failures": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "runs",
+            "exact_failures"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "interval": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "wilson",
+                "rule-of-three",
+                "exact-one-sided"
+              ]
+            },
+            "level": {
+              "type": "number",
+              "const": 0.95
+            },
+            "lower": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "upper": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "method",
+            "level",
+            "lower",
+            "upper"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fisher_p": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "sided": {
+              "type": "string",
+              "enum": [
+                "one",
+                "two"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "sided"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "culprit_trials",
+    "parent_trials",
+    "interval",
+    "fisher_p",
+    "notes"
+  ],
+  "additionalProperties": false
+}

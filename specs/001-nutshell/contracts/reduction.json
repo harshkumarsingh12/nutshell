@@ -1,0 +1,63 @@
+{
+  "$id": "nutshell/reduction.json",
+  "title": "reduction",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "input_lines_before": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "input_lines_after": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "llm_candidates_tested": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "candidates_tested": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "rejected_for_slippage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "minimality": {
+      "type": "string",
+      "enum": [
+        "locally-1-minimal",
+        "budget-exhausted"
+      ]
+    },
+    "baseline_signature_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reproducer_path": {
+      "type": "string"
+    },
+    "reproducer_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "input_lines_before",
+    "input_lines_after",
+    "llm_candidates_tested",
+    "candidates_tested",
+    "rejected_for_slippage",
+    "minimality",
+    "baseline_signature_sha256",
+    "reproducer_path",
+    "reproducer_sha256"
+  ],
+  "additionalProperties": false
+}

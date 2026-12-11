@@ -1,0 +1,11 @@
+{
+  "input_lines_before": 2400,
+  "input_lines_after": 9,
+  "llm_candidates_tested": 5,
+  "candidates_tested": 61,
+  "rejected_for_slippage": 3,
+  "minimality": "locally-1-minimal",
+  "baseline_signature_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "reproducer_path": "minimal_repro.txt",
+  "reproducer_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+}

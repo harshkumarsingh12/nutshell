@@ -1,0 +1,63 @@
+{
+  "$id": "nutshell/failure-signature.json",
+  "title": "failure-signature",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "exception",
+        "timeout",
+        "signal",
+        "exit_code",
+        "none"
+      ]
+    },
+    "exception_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalized_message": {
+      "type": "string"
+    },
+    "top_frames": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "signature_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "normalizer_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "exception_type",
+    "normalized_message",
+    "top_frames",
+    "exit_code",
+    "signature_sha256",
+    "normalizer_version"
+  ],
+  "additionalProperties": false
+}

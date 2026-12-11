@@ -1,0 +1,9 @@
+{
+  "repo": "example-team/example-lib",
+  "issue_number": 1,
+  "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "payload_path": "payload/crash_input.txt",
+  "payload_bytes": 98304,
+  "payload_lines": 2400,
+  "payload_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+}

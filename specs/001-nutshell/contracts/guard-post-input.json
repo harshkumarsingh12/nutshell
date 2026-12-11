@@ -1,0 +1,48 @@
+{
+  "$id": "nutshell/guard-post-input.json",
+  "title": "guard-post-input",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+\\/[A-Za-z0-9._-]+$",
+      "description": "owner/name"
+    },
+    "issue_number": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "bound_head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "git commit SHA"
+    },
+    "reproducer_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "body_markdown": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65000
+    },
+    "labels": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "repo",
+    "issue_number",
+    "bound_head_sha",
+    "reproducer_sha256",
+    "body_markdown",
+    "labels"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "error": "STALE_APPROVAL_REJECTED",
+  "detail": "live HEAD moved since approval",
+  "live_head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

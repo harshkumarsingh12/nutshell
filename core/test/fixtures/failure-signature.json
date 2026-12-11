@@ -1,0 +1,9 @@
+{
+  "kind": "exception",
+  "exception_type": "KeyError",
+  "normalized_message": "'<KEY>'",
+  "top_frames": ["examplelib.parser:parse_block", "examplelib.parser:parse", "examplelib:load"],
+  "exit_code": 1,
+  "signature_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "normalizer_version": "1"
+}

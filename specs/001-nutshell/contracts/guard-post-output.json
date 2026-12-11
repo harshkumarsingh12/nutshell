@@ -1,0 +1,74 @@
+{
+  "$id": "nutshell/guard-post-output.json",
+  "title": "guard-post-output",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "comment_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "labels_applied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "git commit SHA"
+        }
+      },
+      "required": [
+        "ok",
+        "comment_url",
+        "labels_applied",
+        "head_sha"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": false
+        },
+        "error": {
+          "type": "string",
+          "enum": [
+            "REPO_NOT_ALLOWED",
+            "ISSUE_CLOSED",
+            "STALE_APPROVAL_REJECTED",
+            "HASH_MISMATCH",
+            "GITHUB_ERROR"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "live_head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "git commit SHA"
+        },
+        "fallback_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ok",
+        "error",
+        "detail"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
