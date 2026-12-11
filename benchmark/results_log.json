@@ -1,0 +1,5 @@
+{
+  "status": "no measurements yet",
+  "$comment": "FR-12, NFR-04. Appended by benchmark/run-benchmark.ts only. Every number here is [MEASURED] with its commit SHA and timestamp.",
+  "runs": []
+}

@@ -1,0 +1,21 @@
+{
+  "$comment": "FR-11. Filled by issue #3. Each entry is a real public regression in a pure-Python library, pinned to SHAs. Mark synthetic entries with \"synthetic\": true.",
+  "schema": {
+    "id": "short id, e.g. bug-1",
+    "role": "primary | reserve",
+    "case": "deterministic | slippage-trap | flaky",
+    "upstream_repo": "owner/name (read-only, never written to)",
+    "fork_repo": "our-org/name (Issues enabled)",
+    "issue_url": "issue on the fork that links the payload",
+    "payload_path": "path on the fork's fixtures branch",
+    "good_sha": "40-hex",
+    "bad_sha": "40-hex",
+    "commits_between": "int, <= ~300",
+    "repro_command": "e.g. python repro.py payload.txt",
+    "expected_exception": "e.g. KeyError",
+    "setup_minutes": "number, < 30",
+    "license": "SPDX id",
+    "synthetic": "boolean"
+  },
+  "bugs": []
+}
