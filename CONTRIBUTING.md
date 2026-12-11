@@ -4,6 +4,8 @@ One-day hackathon, four people, one spec. This page is short on purpose.
 
 ## Setup
 
+First time on this machine? Follow [docs/SETUP.md](docs/SETUP.md) (macOS and Windows), then:
+
 ```bash
 bun scripts/setup.ts      # enables .githooks (commit-msg check) and runs bun install --frozen-lockfile
 cp .env.example .env
