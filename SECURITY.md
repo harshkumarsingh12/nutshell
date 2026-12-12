@@ -16,7 +16,8 @@ Nutshell runs untrusted code (bug payloads and old commits of third-party librar
 How we contain that is documented in [`docs/threat-model.md`](docs/threat-model.md). In short:
 
 - Candidate code runs in a Daytona sandbox with an egress domain allow-list and a 15 s / 512 MB limit per run.
-- Candidate runs receive only an allow-listed environment, so keys in `.env` never reach them.
+- Candidate runs receive only an allow-listed environment, so keys loaded from `.env` are not passed to them as
+  environment variables.
 - The GitHub token lives only in the `guard` MCP server, outside the sandbox and outside the model's reach. It is a
   fine-grained PAT limited to our forks with Issues read/write.
 - `guard` refuses writes to any repo not on `ALLOWED_TARGET_REPOS`, and refuses stale approvals.

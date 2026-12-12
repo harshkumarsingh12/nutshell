@@ -74,3 +74,5 @@ Content-Type: application/json
 - guard has no Host or Origin header check. It binds to loopback only.
 - Whether TrueForge reaches guard from inside the Daytona sandbox is unverified (Gate 1).
 - The `repo` pattern accepts `..` as a whole owner or name (for example `../..`). The allow-list blocks it today; tighten the pattern later.
+- When candidates run outside an isolated sandbox, they can read `.env` and guard's token from disk. Run candidates
+  where neither is on disk (a separate machine or OS user), or accept this risk explicitly.
