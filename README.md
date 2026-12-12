@@ -56,6 +56,12 @@ Full diagrams and the TrueForge capability map: [`specs/001-nutshell/plan.md`](s
 | **I4** Scope honesty | Forensics only. No patches, no PRs. |
 | **I5** Write allow-list | `guard` writes only to repos in `ALLOWED_TARGET_REPOS` (our forks). |
 
+### TrueForge capabilities [DESIGN]
+
+Tool Approval · Sandboxed Code Execution (Daytona) · Context Engineering · MCP Tools and Skills · Sub-Agents.
+Memory is deliberately not used. Configured in [`agent/nutshell.agent.json`](agent/nutshell.agent.json); none has run
+end to end through TrueForge yet ([Gate 1](docs/gate-1.md)).
+
 ## Quick start
 
 [DESIGN] Install Git, [Bun](https://bun.sh) (pinned to `1.4.5` in [`.bun-version`](.bun-version)) and
