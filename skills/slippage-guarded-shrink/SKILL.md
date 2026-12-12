@@ -14,22 +14,25 @@ failure, for example "keep only the record that reaches `parse_block`". Write ea
 
 ```bash
 bun /opt/nutshell/core/src/cli.ts reduce --verify <candidate file> \
-  --baseline baseline_signature.json --cmd "<repro command>"
+  --repo-dir <target checkout> --cmd "python repro.py {input}" --env "PYTHONPATH={repo}" \
+  --baseline baseline_signature.json
 ```
 
-The command prints `keeps-signature`, `slippage` or `passes`. Keep the smallest `keeps-signature` candidate.
+The command prints `keeps-signature`, `slippage` or `passes`. Keep the smallest `keeps-signature` candidate. Exit 5
+means code refused the candidate because the budget is spent: go to phase 2.
 
 ## Phase 2: ddmin (code)
 
 ```bash
 bun /opt/nutshell/core/src/cli.ts reduce --ddmin <best candidate or original payload> \
-  --baseline baseline_signature.json --cmd "<repro command>" \
-  --out minimal_repro.txt --report reduction.json
+  --repo-dir <target checkout> --cmd "python repro.py {input}" --env "PYTHONPATH={repo}" \
+  --baseline baseline_signature.json --original <original payload> \
+  --out minimal_repro.<ext> --report reduction.json
 ```
 
 ## Hard rules
 
-- Stop phase 1 after **8 candidates** or **2 consecutive misses**, whichever comes first, then run ddmin.
+- Stop phase 1 after **8 candidates** or **2 consecutive misses**, whichever comes first, then run ddmin. Code enforces this too.
 - Never accept a non-zero exit without a matching `signature_sha256`. A different exception is slippage, even if it
   looks related.
 - If no candidate kept the signature, run ddmin on the original payload.

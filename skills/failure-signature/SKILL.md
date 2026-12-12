@@ -14,9 +14,12 @@ The repo is at `/opt/nutshell`. Run from the target library's checkout.
 
 ```bash
 bun /opt/nutshell/core/src/cli.ts signature \
-  --repo-dir <target checkout> --cmd "<repro command from intake>" \
-  --runs 3 --out baseline_signature.json
+  --repo-dir <target checkout> --cmd "python repro.py {input}" --env "PYTHONPATH={repo}" \
+  --input <payload file> --runs 3 --out baseline_signature.json
 ```
+
+`{input}` is replaced with the candidate file and `{repo}` with `--repo-dir`. There is no shell. Exit codes: 0 means a
+stable failure, 3 means `CANNOT_REPRODUCE`, 4 means the runs disagree (flaky input).
 
 Read `baseline_signature.json`. Report `signature_sha256`, `exception_type` and `top_frames` exactly as written.
 

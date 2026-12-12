@@ -1,5 +1,5 @@
 {
-  "$comment": "FR-11. Filled by issue #3. Each entry is a real public regression in a pure-Python library, pinned to SHAs. Mark synthetic entries with \"synthetic\": true.",
+  "$comment": "FR-11. Each entry is a real public regression in a pure-Python library, pinned to SHAs and verified locally on 2026-12-12 (good SHA exits 0, bad SHA raises the expected exception). Payloads are real triggers padded into a large document by us; fork_repo and issue_url are filled when the forks exist (#7).",
   "schema": {
     "id": "short id, e.g. bug-1",
     "role": "primary | reserve",
@@ -15,7 +15,62 @@
     "expected_exception": "e.g. KeyError",
     "setup_minutes": "number, < 30",
     "license": "SPDX id",
-    "synthetic": "boolean"
+    "synthetic": "boolean",
+    "upstream_issue": "upstream issue URL (read-only)",
+    "culprit_sha": "expected culprit from a manual scan, for checking the agent",
+    "repro_script": "contents of repro.py",
+    "env": "extra environment for the repro; {repo} = checkout"
   },
-  "bugs": []
+  "bugs": [
+    {
+      "id": "bug-1",
+      "role": "primary",
+      "case": "deterministic",
+      "upstream_repo": "python-poetry/tomlkit",
+      "upstream_issue": "https://github.com/python-poetry/tomlkit/issues/571",
+      "fork_repo": null,
+      "issue_url": null,
+      "payload_path": "fixtures/tomlkit-571/payload.toml",
+      "good_sha": "8694e4d3323df68eb325bf3d5ab7caa66f8c206a",
+      "good_ref": "0.15.0",
+      "bad_sha": "1bd7e3bc5bcc957d359a6c4d8e420163f32ac009",
+      "bad_ref": "0.15.1",
+      "commits_between": 61,
+      "culprit_sha": "d3c76f0bbe90af4b12a3b83bd8e59bc9061dfe85",
+      "repro_command": "python repro.py {input}",
+      "repro_script": "import sys\nimport tomlkit\ntomlkit.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n",
+      "env": {
+        "PYTHONPATH": "{repo}"
+      },
+      "expected_exception": "tomlkit.exceptions.ParseError: Key \"lint\" already exists.",
+      "setup_minutes": 1,
+      "license": "MIT",
+      "synthetic": false
+    },
+    {
+      "id": "bug-2",
+      "role": "primary",
+      "case": "deterministic",
+      "upstream_repo": "Python-Markdown/markdown",
+      "upstream_issue": "https://github.com/Python-Markdown/markdown/issues/1712",
+      "fork_repo": null,
+      "issue_url": null,
+      "payload_path": "fixtures/markdown-1712/payload.md",
+      "good_sha": "b41e0aaf1181f1a8cb200cf5a815aad7c0020d23",
+      "good_ref": "3.11.2",
+      "bad_sha": "40eca048f57456d855a491e7f94ba215594f3f57",
+      "bad_ref": "3.11.3",
+      "commits_between": 13,
+      "culprit_sha": "b97b56cb3d65b46eb976ef69c8718fc8de431b69",
+      "repro_command": "python repro.py {input}",
+      "repro_script": "import sys\nimport markdown\nmarkdown.markdown(open(sys.argv[1], encoding=\"utf-8\").read(), extensions=[\"markdown.extensions.toc\", \"markdown.extensions.attr_list\"])\n",
+      "env": {
+        "PYTHONPATH": "{repo}"
+      },
+      "expected_exception": "TypeError: expected string or bytes-like object, got 'NoneType'",
+      "setup_minutes": 1,
+      "license": "BSD-3-Clause",
+      "synthetic": false
+    }
+  ]
 }
