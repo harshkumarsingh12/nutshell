@@ -16,7 +16,7 @@ Closes #
 - [ ] Contracts regenerated (`bun run contracts`) if `core/src/schemas.ts` changed
 - [ ] Every number in code output, docs or comments carries `[DESIGN]` / `[TARGET]` / `[MEASURED]`
 - [ ] No secrets, `.env` or tokens committed
-- [ ] No AI co-author trailer or "generated with" line in any commit or in this description
+- [ ] No AI attribution in any commit or in this description
 
 ## How I tested it
 
