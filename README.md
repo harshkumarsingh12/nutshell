@@ -2,17 +2,24 @@
 
 **Put the bug in a nutshell, then prove it.**
 
-Nutshell is a [TrueForge](https://github.com/truefoundry/trueforge) agent. It takes a real bug report with a huge
-crashing input, shrinks it to a minimal reproducer that provably triggers the *same* failure, bisects history to the
-culprit commit, separates deterministic from flaky failures with a stated confidence bound, and posts the result to the
-issue only after a human approves. The approval is voided if the repo moved in the meantime.
+Nutshell is a bug forensics prototype for [TrueForge](https://github.com/truefoundry/trueforge).
+Its local CLI shrinks a crashing input while checking that each accepted reduction preserves the original
+failure signature. It can bisect Git history, run repeated trials and render a maintainer brief.
 
 Built for Code Relay 5.0 (IIT Bhubaneswar x TrueFoundry), Web2 track "Agentic AI & Automation", Prototype tier.
 
-> **Status: scaffold.** The architecture, specs, contracts and tests are in place; the engine is being built through
-> the [issues](https://github.com/harshkumarsingh12/nutshell/issues). Nothing below is measured yet.
+## What works today
 
-## How it works
+- **Local tools.** The proof engine, guard MCP server, benchmark runner, exit-code-only baseline and
+  [demo fixtures](benchmark/fixtures/) are implemented. Issue intake and the full agent workflow remain unverified.
+- **[MEASURED] [Gate 1](docs/gate-1.md).** Groq `openai/gpt-oss-20b` completed a direct `ping`/`pong` tool call.
+  Direct MCP discovery listed the guard tools without invoking them. TrueForge blocked registration of the
+  localhost guard URL. Tool calling through TrueForge and approved posting remain unverified.
+- **Runner.** Gate 1 selected the **non-isolated local runner**. Target code can access host files and the
+  network. Use only reviewed code and inputs on a machine without credentials or sensitive data.
+  Daytona isolation and egress controls remain [DESIGN].
+
+## Intended agent workflow [DESIGN]
 
 1. **Intake**: read the issue and the fork's HEAD through the GitHub MCP. The payload goes into a file; only
    metadata and a 20-line preview enter the model's context.
@@ -39,7 +46,7 @@ flowchart LR
 
 Full diagrams and the TrueForge capability map: [`specs/001-nutshell/plan.md`](specs/001-nutshell/plan.md).
 
-### The invariants
+### The invariants [DESIGN]
 
 | | |
 |---|---|
@@ -49,51 +56,40 @@ Full diagrams and the TrueForge capability map: [`specs/001-nutshell/plan.md`](s
 | **I4** Scope honesty | Forensics only. No patches, no PRs. |
 | **I5** Write allow-list | `guard` writes only to repos in `ALLOWED_TARGET_REPOS` (our forks). |
 
-### Planned TrueForge capabilities [DESIGN]
+### TrueForge capabilities [DESIGN]
 
 Tool Approval · Sandboxed Code Execution (Daytona) · Context Engineering · MCP Tools and Skills · Sub-Agents.
-Memory is deliberately not used.
+Memory is deliberately not used. Configured in [`agent/nutshell.agent.json`](agent/nutshell.agent.json); none has run
+end to end through TrueForge yet ([Gate 1](docs/gate-1.md)).
 
-## Try it
+## Quick start
 
-[Gate 1](docs/gate-1.md) selected the **non-isolated local runner**. Only run reviewed code and inputs.
+[DESIGN] Install Git, [Bun](https://bun.sh) (pinned to `1.4.5` in [`.bun-version`](.bun-version)) and
+Python 3.10 or newer for test fixtures (`python` on Windows, `python3` on macOS/Linux).
+These checks need no API keys, `.env` file or running services.
 
-Teammates: follow the step-by-step [setup guide](docs/SETUP.md) (macOS and Windows).
-
-Requirements: [Bun](https://bun.sh) ≥ 1.2 (repo pins `.bun-version`), Node ≥ 22.14 (only to run TrueForge), Python ≥ 3.10
-(only as the runtime of the buggy libraries under test).
-
-```bash
-git clone https://github.com/harshkumarsingh12/nutshell && cd nutshell
-bun scripts/setup.ts            # installs deps, enables the commit-msg hook
-cp .env.example .env            # fill in keys (see comments in the file)
-
-bun run lint && bun run typecheck && bun test
-bun core/src/cli.ts --help      # the proof engine CLI
-
-# Integration checks only. TrueForge guard registration is blocked (issue #5).
-bunx @truefoundry/trueforge@latest   # TrueForge UI at http://localhost:8790
-bun guard/src/server.ts              # guard MCP at http://127.0.0.1:8800/mcp
-bun scripts/bootstrap-trueforge.ts --sha <pinned commit>
+```sh
+git clone https://github.com/harshkumarsingh12/nutshell
+cd nutshell
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun test
+bun core/src/cli.ts --help
 ```
 
-### Toolchain: Bun only, with two honest exceptions
-
-Everything we write runs on Bun: package manager, runtime, test runner, scripts. Exceptions:
-(a) the buggy open-source libraries under test are pure Python, so Python is needed as the *target* runtime only;
-(b) TrueForge is a third-party Node ≥ 22.14 app, launched with `bunx @truefoundry/trueforge@latest`.
+Bun runs the TypeScript tools and tests. For reviewed Python targets, see the
+[local reproduction guide](docs/gate-1.md#run-a-trusted-reproduction-locally) for checkout and dependency setup.
+For contributor hooks and optional TrueForge setup ([DESIGN] Node.js 22.14 or newer), see [Setup](docs/SETUP.md).
 
 ## Results
 
-| Metric | Nutshell | Plain ddmin + bisect baseline |
-|---|---|---|
-| Signature integrity of the final repro | no measurements yet | no measurements yet |
-| Candidate executions to minimal repro | no measurements yet | no measurements yet |
-| Culprit correct on the slippage-trap bug | no measurements yet | no measurements yet |
-| Flake verdict honesty | no measurements yet | no measurements yet |
-
-Every number will carry a label: `[DESIGN]`, `[TARGET]` or `[MEASURED]` ([what they mean](docs/epistemic-labels.md)).
-Source of truth: [`benchmark/results_log.json`](benchmark/results_log.json). Ties with the baseline are reported as ties.
+**Comparison pending.** [`benchmark/results_log.json`](benchmark/results_log.json) contains no runs.
+The [benchmark runner](benchmark/run-benchmark.ts) compares Nutshell with
+[plain ddmin and bisect](benchmark/plain-ddmin-bisect.ts), which accepts any nonzero exit as failure.
+Signature integrity, execution counts, final input size and flake verdicts have no comparative measurements yet.
+Report ties and losses alongside wins, with the commit and timestamp for each [MEASURED] run.
+See the [evidence labels](docs/epistemic-labels.md).
 
 ## Repository map
 
@@ -105,7 +101,7 @@ Source of truth: [`benchmark/results_log.json`](benchmark/results_log.json). Tie
 | `skills/` | Three git-backed `SKILL.md` packs for the agent |
 | `agent/` | Root agent instructions and the TrueForge manifest |
 | `scripts/` | Setup, TrueForge bootstrap, commit-message and secret checks |
-| `benchmark/` | Bug corpus, plain baseline, benchmark runner, `[MEASURED]` log |
+| `benchmark/` | Bug corpus, plain baseline, benchmark runner and results log |
 | `docs/` | Threat model, ADRs, epistemic labels, submission material |
 
 ## Documentation
@@ -126,14 +122,17 @@ Source of truth: [`benchmark/results_log.json`](benchmark/results_log.json). Tie
 |---|---|
 | Agent harness, chat UI, tool approval, sub-agents | [TrueForge](https://github.com/truefoundry/trueforge) |
 | GitHub read tools | GitHub MCP server from the TrueForge catalog |
-| Runner | Non-isolated local runner. Daytona via TrueForge remains unverified. |
+| Schema validation | [Zod](https://github.com/colinhacks/zod) |
 | MCP server SDK | [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) |
 | Delta debugging (ddmin) | Zeller & Hildebrandt, "Simplifying and Isolating Failure-Inducing Input", IEEE TSE 2002 |
 | Bisection | `git bisect run` |
 | Statistics | Wilson score interval (1927); Rule of Three (Hanley & Lippman-Hand, 1983); Fisher's exact test |
 
-The buggy libraries in the corpus belong to their authors and keep their licenses (`benchmark/bug_corpus.json`).
-Any SYNTHETIC fixture is labelled as such here, in the deck and in the video.
+The [corpus](benchmark/bug_corpus.json) records upstream projects, revisions and licenses.
+The tomlkit, Python-Markdown and Rich fixtures embed real regression triggers in
+[generated demo inputs](benchmark/fixtures/make-payloads.ts).
+**SYNTHETIC** applies to [`flaky-synth`](benchmark/fixtures/flaky-synth/), a simulated intermittent failure
+independent of Git history. Its revisions are placeholders and culprit bisection does not apply.
 
 ## Team
 
