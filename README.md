@@ -84,12 +84,24 @@ For contributor hooks and optional TrueForge setup ([DESIGN] Node.js 22.14 or ne
 
 ## Results
 
-**Comparison pending.** [`benchmark/results_log.json`](benchmark/results_log.json) contains no runs.
-The [benchmark runner](benchmark/run-benchmark.ts) compares Nutshell with
+[MEASURED] at `d740a97` on 12 December 2026 with the non-isolated local runner. The
+[benchmark runner](benchmark/run-benchmark.ts) compares Nutshell with
 [plain ddmin and bisect](benchmark/plain-ddmin-bisect.ts), which accepts any nonzero exit as failure.
-Signature integrity, execution counts, final input size and flake verdicts have no comparative measurements yet.
-Report ties and losses alongside wins, with the commit and timestamp for each [MEASURED] run.
-See the [evidence labels](docs/epistemic-labels.md).
+Raw entries with timestamps: [`benchmark/results_log.json`](benchmark/results_log.json).
+
+| Bug | Tool | Signature kept | Executions to minimal repro | Final lines | Verdict |
+|---|---|---|---|---|---|
+| tomlkit #571 (2,259 lines) | Nutshell | yes | 109 | 5 | `DETERMINISTIC_PROVEN` |
+| | baseline | yes | 105 | 5 | culprit found, no confidence statement |
+| Python-Markdown #1712 (2,414 lines) | Nutshell | yes | 23 | 1 | `DETERMINISTIC_PROVEN` |
+| | baseline | yes | 19 | 1 | culprit found, no confidence statement |
+| `flaky-synth` (SYNTHETIC, 2,201 lines) | Nutshell | n/a | 30 | not reduced | `FLAKY_BOUNDED` |
+| | baseline | n/a | 1 | not reduced | `CANNOT_REPRODUCE` |
+
+Signature integrity and final size are **ties**. The baseline used **fewer executions** on both real bugs: no slippage
+occurred on them, so the signature check cost a few runs without changing the result. Nutshell's verdicts come from
+exact-signature trials on the culprit and its parent; the baseline gives up on the flaky input after one passing run.
+Both tools named the expected culprits (`d3c76f0`, `b97b56c`). See the [evidence labels](docs/epistemic-labels.md).
 
 ## Repository map
 

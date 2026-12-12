@@ -1,5 +1,72 @@
 {
-  "status": "no measurements yet",
+  "status": "measured",
   "$comment": "FR-12, NFR-04. Appended by benchmark/run-benchmark.ts only. Every number here is [MEASURED] with its commit SHA and timestamp.",
-  "runs": []
+  "runs": [
+    {
+      "commit_sha": "d740a97c67e7",
+      "timestamp": "2026-12-12T15:48:45.984Z",
+      "bug_id": "bug-1",
+      "tool": "nutshell",
+      "signature_integrity": true,
+      "executions": 109,
+      "final_lines": 5,
+      "verdict": "DETERMINISTIC_PROVEN",
+      "synthetic": false
+    },
+    {
+      "commit_sha": "d740a97c67e7",
+      "timestamp": "2026-12-12T15:48:58.551Z",
+      "bug_id": "bug-1",
+      "tool": "baseline",
+      "signature_integrity": true,
+      "executions": 105,
+      "final_lines": 5,
+      "verdict": "FOUND",
+      "synthetic": false
+    },
+    {
+      "commit_sha": "d740a97c67e7",
+      "timestamp": "2026-12-12T15:49:42.772Z",
+      "bug_id": "bug-2",
+      "tool": "nutshell",
+      "signature_integrity": true,
+      "executions": 23,
+      "final_lines": 1,
+      "verdict": "DETERMINISTIC_PROVEN",
+      "synthetic": false
+    },
+    {
+      "commit_sha": "d740a97c67e7",
+      "timestamp": "2026-12-12T15:49:49.293Z",
+      "bug_id": "bug-2",
+      "tool": "baseline",
+      "signature_integrity": true,
+      "executions": 19,
+      "final_lines": 1,
+      "verdict": "FOUND",
+      "synthetic": false
+    },
+    {
+      "commit_sha": "d740a97c67e7",
+      "timestamp": "2026-12-12T15:49:50.481Z",
+      "bug_id": "bug-3",
+      "tool": "nutshell",
+      "signature_integrity": null,
+      "executions": 30,
+      "final_lines": 2201,
+      "verdict": "FLAKY_BOUNDED",
+      "synthetic": true
+    },
+    {
+      "commit_sha": "d740a97c67e7",
+      "timestamp": "2026-12-12T15:49:50.549Z",
+      "bug_id": "bug-3",
+      "tool": "baseline",
+      "signature_integrity": null,
+      "executions": 1,
+      "final_lines": 2201,
+      "verdict": "CANNOT_REPRODUCE",
+      "synthetic": true
+    }
+  ]
 }
