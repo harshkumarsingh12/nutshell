@@ -22,7 +22,7 @@ artifacts and writes its own.
 |---|---|---|
 | `kind` | `exception` \| `timeout` \| `signal` \| `exit_code` \| `none` | `none` = exit 0 |
 | `exception_type` | string \| null | e.g. `KeyError` |
-| `normalized_message` | string | hex addresses, absolute paths, line numbers, timestamps, temp names stripped |
+| `normalized_message` | string | hex addresses, absolute paths, timestamps, temp names and all integers replaced by placeholders |
 | `top_frames` | string[] (≤ 3) | `module:function` of the innermost library frames, no line numbers |
 | `exit_code` | int \| null | null on timeout or signal |
 | `signature_sha256` | 64-hex | sha256 over the canonical JSON of the four fields above |

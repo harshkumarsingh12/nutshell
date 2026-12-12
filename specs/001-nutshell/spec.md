@@ -40,7 +40,8 @@ Owner: Harsh · Test: `core/test/fr01-intake.test.ts` · Status: Todo
 ### FR-02 Baseline repro and FailureSignature
 A clean run of the payload at HEAD produces a `FailureSignature`: kind, exception type, normalized message, top-3
 library frames and exit code, hashed to `signature_sha256`. Normalization strips hex addresses, absolute paths, line
-numbers, timestamps and temp-dir names.
+numbers, timestamps, temp-dir names and every other integer (offsets and counts in messages change as the input
+shrinks, and must not read as slippage).
 
 - Given the same crash run twice from different working directories, When signatures are computed, Then the two
   `signature_sha256` values are equal.
