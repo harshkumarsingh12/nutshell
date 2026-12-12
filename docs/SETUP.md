@@ -185,11 +185,38 @@ Use separate terminals:
 bun guard/src/server.ts
 
 # TrueForge UI → http://localhost:8790
-bunx @truefoundry/trueforge@latest
+bunx @truefoundry/trueforge@0.189.0
 ```
 
-The full agent setup (`bun scripts/bootstrap-trueforge.ts`) arrives with issue #18. Until then, configure TrueForge
-through its UI under **Settings**.
+### Read-only intake bootstrap (#18, NFR-03)
+
+Use the [0.189.0 API](https://github.com/truefoundry/trueforge/blob/v0.189.0/docs/openapi.json)
+and a trusted local TrueForge instance. From the repo root, preview with a full lowercase
+commit SHA that is available on GitHub. Preview is offline and needs no keys.
+
+```bash
+bun scripts/bootstrap-trueforge.ts --sha <commit> --dry-run
+bun scripts/bootstrap-trueforge.ts --sha <commit> --apply
+```
+
+Only run `--apply` after setting `MODEL_PROVIDER_API_KEY` to a Groq key and
+`GITHUB_READ_ONLY_TOKEN` to a separate fine-grained PAT with read-only Issues and Contents
+on the target forks. Never supply guard's write token. The script rejects a matching
+`GITHUB_TOKEN` but cannot verify token scopes. Apply stores credentials in local TrueForge.
+Use `http://localhost:8790` or an HTTP loopback origin on your trusted port.
+
+Apply configures `nutshell-groq` (openai/gpt-oss-20b), `nutshell-github` using the
+[pinned catalog endpoint](https://github.com/truefoundry/trueforge/blob/v0.189.0/packages/trueforge/catalog/mcp-catalog.yaml),
+SHA-pinned `nutshell-` skill settings and the separate `nutshell-intake` agent.
+It creates absent settings and updates matching names, including credentials. Reserve those
+names for bootstrap. After a partial failure, correct the error and rerun the same command.
+Open **Agents** and select **nutshell-intake**. Tools are restricted to `@read-only`.
+
+Gate 1 blocked localhost guard registration. Publishing is disabled. The **non-isolated local runner**
+is a separate manual step for reviewed inputs only. Skills require sandbox execution, so the agent
+has no attached skills. The preview includes an inactive Daytona build pinned to the supplied SHA
+and repo Bun version. Its domain list is [DESIGN] only. Build hosts, sandbox operation, and live
+end-to-end setup remain unverified. Apply never provisions Daytona.
 
 ---
 
