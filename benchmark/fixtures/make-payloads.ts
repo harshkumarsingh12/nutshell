@@ -48,4 +48,14 @@ for (let i = 0; i < 2200; i++) {
 }
 await Bun.write(`${import.meta.dir}/flaky-synth/payload.txt`, `${f.join("\n")}\n`);
 
-console.log(`markdown ${md.length} lines, toml ${t.length} lines, flaky ${f.length} lines`);
+// Textualize/rich #3947 (reserve-1, slippage-trap): [bold]...[/bold] wrapper around ~2,200 lines with a \u200d trigger.
+// Dropping [bold] while keeping [/bold] raises MarkupError (slippage), not RuntimeError.
+const r: string[] = ["[bold]"];
+for (let i = 0; i < 2200; i++) {
+  if (i === 1100) r.push("worker 1\u200d2 status=active");
+  else r.push(`log_entry_${i}: service=api region=us-east ok=true`);
+}
+r.push("[/bold]");
+await Bun.write(`${import.meta.dir}/rich-3947/payload.txt`, `${r.join("\n")}\n`);
+
+console.log(`markdown ${md.length} lines, toml ${t.length} lines, flaky ${f.length} lines, rich ${r.length} lines`);
