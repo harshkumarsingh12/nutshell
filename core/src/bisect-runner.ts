@@ -55,14 +55,15 @@ function bisectStep(repoDir: string, ...args: string[]): string {
 
 const FIRST_BAD = /^([0-9a-f]{40}) is the first '?bad'? commit/m;
 const ONLY_SKIPPED = /There are only 'skip'ped commits left to test/;
-const COULD_BE_ANY = "The first bad commit could be any of:";
+/** Newer git quotes the term ("The first 'bad' commit"), older git does not; accept both, as FIRST_BAD does. */
+const COULD_BE_ANY = /The first '?bad'? commit could be any of:/;
 
 /** FR-05: the 40-hex SHAs git lists after "The first bad commit could be any of:". */
 export function parseCandidateShas(out: string): string[] {
-  const at = out.indexOf(COULD_BE_ANY);
-  if (at < 0) return [];
+  const m = COULD_BE_ANY.exec(out);
+  if (!m) return [];
   const shas: string[] = [];
-  for (const line of out.slice(at + COULD_BE_ANY.length).split(/\r?\n/)) {
+  for (const line of out.slice(m.index + m[0].length).split(/\r?\n/)) {
     const m = line.trim().match(/^[0-9a-f]{40}$/);
     if (m) shas.push(m[0]);
     else if (shas.length > 0) break;
