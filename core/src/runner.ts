@@ -2,6 +2,29 @@
 export const RUN_TIMEOUT_MS = 15_000;
 export const RUN_MEMORY_MB = 512;
 
+/** NFR-02, threat model A2: the only parent variables a candidate inherits, so it never sees secrets loaded from .env. */
+export const CANDIDATE_ENV_ALLOWLIST = [
+  "PATH",
+  "HOME",
+  "LANG",
+  "LC_ALL",
+  "LC_CTYPE",
+  "TMPDIR",
+  "TEMP",
+  "TMP",
+  "SYSTEMROOT",
+  "WINDIR",
+] as const;
+
+function candidateEnv(extra: Record<string, string> = {}): Record<string, string> {
+  const env: Record<string, string> = {};
+  for (const key of CANDIDATE_ENV_ALLOWLIST) {
+    const value = process.env[key];
+    if (value !== undefined) env[key] = value;
+  }
+  return { ...env, ...extra };
+}
+
 export interface RunResult {
   exitCode: number | null;
   signal: string | null;
@@ -50,7 +73,7 @@ export async function runCandidate(cmd: string[], opts: RunOptions): Promise<Run
   const start = performance.now();
   const proc = Bun.spawn(wrapCommand(cmd, opts.memoryMb ?? RUN_MEMORY_MB), {
     cwd: opts.cwd,
-    env: { ...process.env, ...opts.env },
+    env: candidateEnv(opts.env),
     stdin: "ignore",
     stdout: "pipe",
     stderr: "pipe",
