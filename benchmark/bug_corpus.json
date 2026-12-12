@@ -82,9 +82,9 @@
       "issue_url": null,
       "payload_path": "fixtures/flaky-synth/payload.txt",
       "good_sha": "6cde979bfa08fa3322cbdbbfc171b4ead024e251",
-      "good_ref": "synthetic-clean",
+      "good_ref": null,
       "bad_sha": "eff17b93b83df1e5ee86238335d709ffd0bfd63f",
-      "bad_ref": "synthetic-flaky",
+      "bad_ref": null,
       "commits_between": 5,
       "culprit_sha": null,
       "repro_command": "python repro.py {input}",
@@ -93,7 +93,8 @@
       "expected_exception": "RuntimeError: worker pool race on shard 7",
       "setup_minutes": 1,
       "license": "MIT",
-      "synthetic": true
+      "synthetic": true,
+      "note": "SYNTHETIC: repro.py does not depend on any commit, so good_sha/bad_sha are placeholders and bisect does not apply. Run flake with --no-checkout."
     },
     {
       "id": "reserve-1",
@@ -113,7 +114,8 @@
       "repro_command": "python repro.py {input}",
       "repro_script": "import sys\nfrom rich.console import Console\nConsole(force_terminal=False).print(open(sys.argv[1], encoding=\"utf-8\").read())\n",
       "env": {
-        "PYTHONPATH": "{repo}"
+        "PYTHONPATH": "{repo}",
+        "PYTHONIOENCODING": "utf-8"
       },
       "expected_exception": "RuntimeError: generator raised StopIteration",
       "setup_minutes": 1,
@@ -154,7 +156,7 @@
       "fork_repo": null,
       "issue_url": null,
       "payload_path": null,
-      "good_sha": "0ffbf00cf667971d46f5f705a2703f3891e762bc",
+      "good_sha": "0ffbf00cf667971d46f43aafba825e8d25098bc5",
       "good_ref": "3.11.0",
       "bad_sha": "2258b48e551d0df7b149ea9c33969bea7c7a0a2b",
       "bad_ref": "3.11.1",
