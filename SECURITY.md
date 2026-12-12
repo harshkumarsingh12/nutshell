@@ -15,10 +15,12 @@ Only the latest commit on `main` and the `v0.1.0-prototype` tag.
 Nutshell runs untrusted code (bug payloads and old commits of third-party libraries) and holds a GitHub write token.
 How we contain that is documented in [`docs/threat-model.md`](docs/threat-model.md). In short:
 
-- Candidate code runs in a Daytona sandbox with an egress domain allow-list and a 15 s / 512 MB limit per run.
+- [Gate 1](docs/gate-1.md) selected the non-isolated local runner: candidate code runs on the host with a 15 s
+  timeout (process-group kill and a 512 MB address-space cap on Linux only) and no sandbox or egress control. Run only
+  reviewed code and inputs, on a machine without secrets on disk.
 - Candidate runs receive only an allow-listed environment, so keys loaded from `.env` are not passed to them as
   environment variables.
-- The GitHub token lives only in the `guard` MCP server, outside the sandbox and outside the model's reach. It is a
+- The GitHub token lives only in the `guard` MCP server, outside the model's reach. It is a
   fine-grained PAT limited to our forks with Issues read/write.
 - `guard` refuses writes to any repo not on `ALLOWED_TARGET_REPOS`, and refuses stale approvals.
 - No secrets in git: `.env` is ignored, and CI runs gitleaks on every push and pull request.
