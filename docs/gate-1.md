@@ -18,6 +18,15 @@ No sandbox, egress restriction or offline execution claim applies.
 | Daytona | [MEASURED] Authenticated `GET /api/sandbox` returned HTTP 200. Not yet verified: Environment build, required build hosts, in-sandbox `bun --version`, `python3 --version`, CLI help and `unshare -rn`. |
 | GitHub catalog MCP | Not yet verified: Reading a fork issue through TrueForge. |
 
+## Chosen model (FR-04, NFR-05)
+
+[MEASURED] Follow-up comparison on `bug-1` (`tomlkit #571`, 2,259 lines) using
+`bun benchmark/compare-models.ts --bug bug-1 --models openai/gpt-oss-20b,openai/gpt-oss-120b,qwen/qwen3.8-27b`
+([`benchmark/model_comparison.json`](../benchmark/model_comparison.json)): Groq `openai/gpt-oss-20b` and
+`openai/gpt-oss-120b` tied at 1/1 (100%) tool-call success, 1/1 verified candidate (20 lines), 68 total executions and
+5 final lines, while `qwen/qwen3.8-27b` had 1/2 (50%) tool-call success (`tool_use_failed` on turn 1). Kept
+`openai/gpt-oss-20b` (`nutshell-groq/gpt-oss-20b`) as the chosen free/open model.
+
 ## Run a trusted reproduction locally
 
 [DESIGN] Use only reviewed code and inputs on a machine without sensitive data or credentials.

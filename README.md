@@ -114,6 +114,25 @@ Reproduce one row (needs Git and Python; clones the fork into `.nutshell/`):
 bun benchmark/run-benchmark.ts --bug bug-2 --log .nutshell/my_results.json
 ```
 
+### Phase 1 semantic reduction model comparison
+
+[MEASURED] at `b38a50da749b` on 12 December 2026 with the non-isolated local runner on `bug-1` (`tomlkit #571`, 2,259
+lines) using [`agent/reducer-prompt.md`](agent/reducer-prompt.md) and
+`bun benchmark/compare-models.ts --bug bug-1 --models openai/gpt-oss-20b,openai/gpt-oss-120b,qwen/qwen3.8-27b`. Raw
+entries with timestamps: [`benchmark/model_comparison.json`](benchmark/model_comparison.json).
+
+| Model (Groq free tier, NFR-05) | Tool-call success | Verified LLM candidates | Best LLM lines | Total executions (LLM + ddmin) | Final lines | Signature kept |
+|---|---|---|---|---|---|---|
+| `openai/gpt-oss-20b` | 1/1 (100%) `[MEASURED]` | 1/1 `[MEASURED]` | 20 `[MEASURED]` | 68 (1 + 67) `[MEASURED]` | 5 `[MEASURED]` | yes |
+| `openai/gpt-oss-120b` | 1/1 (100%) `[MEASURED]` | 1/1 `[MEASURED]` | 20 `[MEASURED]` | 68 (1 + 67) `[MEASURED]` | 5 `[MEASURED]` | yes |
+| `qwen/qwen3.8-27b` | 1/2 (50%) `[MEASURED]` | 1/1 `[MEASURED]` | 20 `[MEASURED]` | 68 (1 + 67) `[MEASURED]` | 5 `[MEASURED]` | yes |
+
+`openai/gpt-oss-20b` and `openai/gpt-oss-120b` **tied** on tool-call reliability, verified candidates, total executions
+(68 vs 109 ddmin-only `[MEASURED]`) and locally 1-minimal size (5 lines `[MEASURED]`). `qwen/qwen3.8-27b` failed its
+first tool call (`tool_use_failed`) and recovered on turn 2. **Chosen model (NFR-05):** Groq `openai/gpt-oss-20b`
+(`nutshell-groq/gpt-oss-20b`), kept as the smaller tied model already verified in [Gate 1](docs/gate-1.md). Single-bug
+sample; results on other bugs are not claimed.
+
 ## Repository map
 
 | Path | What |
@@ -122,9 +141,9 @@ bun benchmark/run-benchmark.ts --bug bug-2 --log .nutshell/my_results.json
 | `core/` | `@nutshell/core`: deterministic proof engine and CLI (`signature`, `reduce`, `bisect`, `flake`, `brief`) |
 | `guard/` | The only custom MCP server; holds the GitHub token and re-validates before writing |
 | `skills/` | Three git-backed `SKILL.md` packs for the agent |
-| `agent/` | Root agent instructions and the TrueForge manifest |
+| `agent/` | Root agent instructions, Phase 1 reducer prompt and the TrueForge manifest |
 | `scripts/` | Setup, TrueForge bootstrap, commit-message and secret checks |
-| `benchmark/` | Bug corpus, plain baseline, benchmark runner and results log |
+| `benchmark/` | Bug corpus, plain baseline, benchmark and model-comparison runners and results logs |
 | `docs/` | Threat model, ADRs, epistemic labels, submission material |
 
 ## Documentation
