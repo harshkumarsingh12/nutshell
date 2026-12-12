@@ -42,7 +42,7 @@ All numbers in `verdict.json` are `[MEASURED]` once produced by `cli.ts flake`. 
 
 ## Hard rules
 
-- Never declare a bug "resolved", "gone", or no longer occurring on `k = 0` runs (never use that wording in prose or summaries). Zero failures in `N` runs is an upper bound on the failure rate, computed via `exact-one-sided` (`1 - 0.05^(1/N)`) or `rule-of-three` (`3/N`).
+- Never call a bug "fixed", "resolved" or "gone", or say it no longer occurs, on `k = 0` runs (never use that wording in prose or summaries). Zero failures in `N` runs is an upper bound on the failure rate, computed via `exact-one-sided` (`1 - 0.05^(1/N)`) or `rule-of-three` (`3/N`).
 - Always name the bound method (`wilson`, `rule-of-three`, or `exact-one-sided`) and for `fisher_p` always state `sided` (`one-sided` or `two-sided`).
 - Copy numbers from `verdict.json` verbatim. Never round them differently, invent numbers, or compute your own bounds.
 - Only exact-signature failures (`signature_sha256` and `normalizer_version` match) count toward `exact_failures`.
