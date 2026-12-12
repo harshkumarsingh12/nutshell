@@ -14,7 +14,7 @@ Built for Code Relay 5.0 (IIT Bhubaneswar x TrueFoundry), Web2 track "Agentic AI
 
 ## How it works
 
-1. **Intake**: read the issue and the fork's HEAD through the GitHub MCP. The payload goes into a sandbox file; only
+1. **Intake**: read the issue and the fork's HEAD through the GitHub MCP. The payload goes into a file; only
    metadata and a 20-line preview enter the model's context.
 2. **Baseline**: run the payload at HEAD and compute a **FailureSignature** (exception type, normalized message, top-3
    library frames, sha256). This is the definition of "the same bug".
@@ -49,12 +49,14 @@ Full diagrams and the TrueForge capability map: [`specs/001-nutshell/plan.md`](s
 | **I4** Scope honesty | Forensics only. No patches, no PRs. |
 | **I5** Write allow-list | `guard` writes only to repos in `ALLOWED_TARGET_REPOS` (our forks). |
 
-### TrueForge capabilities used (5)
+### Planned TrueForge capabilities [DESIGN]
 
 Tool Approval · Sandboxed Code Execution (Daytona) · Context Engineering · MCP Tools and Skills · Sub-Agents.
 Memory is deliberately not used.
 
 ## Try it
+
+[Gate 1](docs/gate-1.md) selected the **non-isolated local runner**. Only run reviewed code and inputs.
 
 Teammates: follow the step-by-step [setup guide](docs/SETUP.md) (macOS and Windows).
 
@@ -69,7 +71,7 @@ cp .env.example .env            # fill in keys (see comments in the file)
 bun run lint && bun run typecheck && bun test
 bun core/src/cli.ts --help      # the proof engine CLI
 
-# Full agent (after Gate 1, issue #5):
+# Integration checks only. TrueForge guard registration is blocked (issue #5).
 bunx @truefoundry/trueforge@latest   # TrueForge UI at http://localhost:8790
 bun guard/src/server.ts              # guard MCP at http://127.0.0.1:8800/mcp
 bun scripts/bootstrap-trueforge.ts --sha <pinned commit>
@@ -86,7 +88,7 @@ Everything we write runs on Bun: package manager, runtime, test runner, scripts.
 | Metric | Nutshell | Plain ddmin + bisect baseline |
 |---|---|---|
 | Signature integrity of the final repro | no measurements yet | no measurements yet |
-| Sandbox executions to minimal repro | no measurements yet | no measurements yet |
+| Candidate executions to minimal repro | no measurements yet | no measurements yet |
 | Culprit correct on the slippage-trap bug | no measurements yet | no measurements yet |
 | Flake verdict honesty | no measurements yet | no measurements yet |
 
@@ -124,7 +126,7 @@ Source of truth: [`benchmark/results_log.json`](benchmark/results_log.json). Tie
 |---|---|
 | Agent harness, chat UI, tool approval, sub-agents | [TrueForge](https://github.com/truefoundry/trueforge) |
 | GitHub read tools | GitHub MCP server from the TrueForge catalog |
-| Sandbox | [Daytona](https://www.daytona.io), via TrueForge |
+| Runner | Non-isolated local runner. Daytona via TrueForge remains unverified. |
 | MCP server SDK | [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) |
 | Delta debugging (ddmin) | Zeller & Hildebrandt, "Simplifying and Isolating Failure-Inducing Input", IEEE TSE 2002 |
 | Bisection | `git bisect run` |
