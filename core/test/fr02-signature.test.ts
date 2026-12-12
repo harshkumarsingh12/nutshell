@@ -21,6 +21,12 @@ describe("FR-02 baseline repro and FailureSignature", () => {
     expect(msg).toBe("bad node <Node at <ADDR>> in <PATH> line <N> at <TS> <TMP> <PATH>");
   });
 
+  test("FR-02: Given a Windows path with doubled backslashes (Python repr), When normalized, Then it becomes one placeholder", () => {
+    expect(normalizeMessage("can't open file 'C:\\\\Users\\\\me\\\\repro.py': [Errno 2]")).toBe(
+      "can't open file '<PATH>': [Errno <N>]",
+    );
+  });
+
   test("FR-02: Given a run that exits 0, When the baseline step runs, Then the result is CANNOT_REPRODUCE", () => {
     const s = computeSignature(run({ exitCode: 0 }));
     expect(s.kind).toBe("none");
@@ -36,8 +42,4 @@ describe("FR-02 baseline repro and FailureSignature", () => {
     const s = computeSignature(run({ stderr: traceback("/r", "boom", "yaml.scanner.ScannerError") }), ["/r"]);
     expect(s.exception_type).toBe("ScannerError");
   });
-
-  test.todo(
-    "FR-02: Given 3 baseline runs with different signatures, When the baseline step runs, Then it reports flaky input and hands off to FR-06",
-  );
 });

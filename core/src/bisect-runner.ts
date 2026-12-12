@@ -40,7 +40,7 @@ export interface BisectOptions {
   predicate?: "tri-state" | "naive";
 }
 
-function git(repoDir: string, ...args: string[]): string {
+export function git(repoDir: string, ...args: string[]): string {
   const r = Bun.spawnSync(["git", "-C", repoDir, ...args]);
   const out = `${r.stdout.toString()}${r.stderr.toString()}`;
   if (r.exitCode !== 0) throw new Error(`git ${args.join(" ")} failed: ${out.trim()}`);
