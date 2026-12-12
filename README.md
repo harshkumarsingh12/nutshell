@@ -8,10 +8,15 @@ failure signature. It can bisect Git history, run repeated trials and render a m
 
 Built for Code Relay 5.0 (IIT Bhubaneswar x TrueFoundry), Web2 track "Agentic AI & Automation", Prototype tier.
 
+**Submission:** [release `v0.1.0-prototype`](https://github.com/harshkumarsingh12/nutshell/releases/tag/v0.1.0-prototype)
+has the demo video (2:57, every on-screen number from a real CLI run) and the Agent Card.
+
 ## What works today
 
-- **Local tools.** The proof engine, guard MCP server, benchmark runner, exit-code-only baseline and
-  [demo fixtures](benchmark/fixtures/) are implemented. Issue intake and the full agent workflow remain unverified.
+- **Local tools.** The proof engine (`intake`, `signature`, `reduce`, `bisect`, `flake`, `brief`), guard MCP server,
+  benchmark runner, exit-code-only baseline and [demo fixtures](benchmark/fixtures/) are implemented and tested.
+  [MEASURED] On Python-Markdown #1712 the CLI shrinks 2,414 lines to 1, bisects to the culprit and reaches
+  `DETERMINISTIC_PROVEN` in under a minute on a laptop. The full agent workflow through TrueForge remains unverified.
 - **[MEASURED] [Gate 1](docs/gate-1.md).** Groq `openai/gpt-oss-20b` completed a direct `ping`/`pong` tool call.
   Direct MCP discovery listed the guard tools without invoking them. TrueForge blocked registration of the
   localhost guard URL. Tool calling through TrueForge and approved posting remain unverified.
@@ -102,6 +107,12 @@ Signature integrity and final size are **ties**. The baseline used **fewer execu
 occurred on them, so the signature check cost a few runs without changing the result. Nutshell's verdicts come from
 exact-signature trials on the culprit and its parent; the baseline gives up on the flaky input after one passing run.
 Both tools named the expected culprits (`d3c76f0`, `b97b56c`). See the [evidence labels](docs/epistemic-labels.md).
+
+Reproduce one row (needs Git and Python; clones the fork into `.nutshell/`):
+
+```sh
+bun benchmark/run-benchmark.ts --bug bug-2 --log .nutshell/my_results.json
+```
 
 ## Repository map
 
