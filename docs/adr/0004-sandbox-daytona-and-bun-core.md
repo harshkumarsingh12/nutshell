@@ -1,6 +1,6 @@
 # ADR 0004: Sandbox via Daytona, proof engine as the Bun package `@nutshell/core`
 
-- Status: Accepted (pending Gate 1)
+- Status: Accepted. [Gate 1](../gate-1.md) selected the non-isolated local runner.
 - Date: 2026-12-12
 - Spec: FR-02..07, NFR-01, NFR-03, NFR-07
 
@@ -10,7 +10,7 @@ The original spec was ambiguous between a hand-built sandbox MCP and TrueForge's
 orchestrator files. TrueForge agents are configuration, and Daytona is the only sandbox provider it supports today.
 Skills require the sandbox and are git-backed.
 
-## Decision
+## Sandbox design [DESIGN]
 
 - Use a TrueForge sandbox environment on Daytona, `nutshell-env`. Its build script installs a pinned Bun, clones this
   repo at a pinned commit SHA and runs `bun install --frozen-lockfile`. Python comes from the image (target runtime
@@ -29,5 +29,5 @@ checkout with the target library's own venv. Label it "non-isolated local runner
 
 ## Consequences
 
-- Judges can reproduce the sandbox from `scripts/bootstrap-trueforge.ts` and a pinned SHA.
+- Sandbox reproduction remains unverified. The planned build uses the sandbox configuration from `scripts/bootstrap-trueforge.ts` and a pinned SHA.
 - The sandbox build depends on outbound access to Bun's installer and the npm registry at build time.
