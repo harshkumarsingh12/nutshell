@@ -55,6 +55,21 @@ function bisectStep(repoDir: string, ...args: string[]): string {
 
 const FIRST_BAD = /^([0-9a-f]{40}) is the first '?bad'? commit/m;
 const ONLY_SKIPPED = /There are only 'skip'ped commits left to test/;
+/** Newer git quotes the term ("The first 'bad' commit"), older git does not; accept both, as FIRST_BAD does. */
+const COULD_BE_ANY = /The first '?bad'? commit could be any of:/;
+
+/** FR-05: the 40-hex SHAs git lists after "The first bad commit could be any of:". */
+export function parseCandidateShas(out: string): string[] {
+  const m = COULD_BE_ANY.exec(out);
+  if (!m) return [];
+  const shas: string[] = [];
+  for (const line of out.slice(m.index + m[0].length).split(/\r?\n/)) {
+    const m = line.trim().match(/^[0-9a-f]{40}$/);
+    if (m) shas.push(m[0]);
+    else if (shas.length > 0) break;
+  }
+  return shas;
+}
 
 /**
  * FR-05: drive `git bisect` between good and bad with the tri-state predicate, recording every tested commit.
@@ -98,12 +113,13 @@ export async function runBisect(opts: BisectOptions): Promise<Bisect> {
     return outcome;
   };
 
-  const result = (status: Bisect["status"], culprit: string | null): Bisect => ({
+  const result = (status: Bisect["status"], culprit: string | null, candidates: string[] = []): Bisect => ({
     repo: opts.repo,
     good_sha: goodSha,
     bad_sha: badSha,
     culprit_sha: culprit,
     status,
+    candidate_shas: candidates,
     steps,
     counts: {
       good: steps.filter((s) => s.outcome === "good").length,
@@ -123,7 +139,7 @@ export async function runBisect(opts: BisectOptions): Promise<Bisect> {
     for (let guard = 0; guard < 1000; guard++) {
       const m = out.match(FIRST_BAD);
       if (m) return result("FOUND", m[1] as string);
-      if (ONLY_SKIPPED.test(out)) return result("INCONCLUSIVE_SKIPPED", null);
+      if (ONLY_SKIPPED.test(out)) return result("INCONCLUSIVE_SKIPPED", null, parseCandidateShas(out));
       out = bisectStep(repoDir, await testHead());
     }
     throw new Error(`bisect did not terminate: ${out.trim()}`);

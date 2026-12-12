@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { classifyCommit, runBisect } from "../src/bisect-runner.ts";
+import { classifyCommit, parseCandidateShas, runBisect } from "../src/bisect-runner.ts";
 import { runCandidate } from "../src/runner.ts";
 import { Bisect } from "../src/schemas.ts";
 import { computeSignature } from "../src/signature.ts";
@@ -27,6 +27,16 @@ describe("FR-05 tri-state predicate", () => {
     );
     expect(classifyCommit(run({ exitCode: 0 }), baseline, [root]).outcome).toBe("good");
     expect(classifyCommit(run({ exitCode: null, timedOut: true }), baseline, [root]).outcome).toBe("skip");
+  });
+
+  test("parseCandidateShas reads the list in both the older unquoted and the newer quoted git format", () => {
+    const a = "a".repeat(40);
+    const b = "b".repeat(40);
+    const out = (head: string) =>
+      `There are only 'skip'ped commits left to test.\n${head}\n${a}\n${b}\nWe cannot bisect more!\n`;
+    expect(parseCandidateShas(out("The first bad commit could be any of:"))).toEqual([a, b]);
+    expect(parseCandidateShas(out("The first 'bad' commit could be any of:"))).toEqual([a, b]);
+    expect(parseCandidateShas("Bisecting: 3 revisions left to test after this\n")).toEqual([]);
   });
 });
 
@@ -107,6 +117,7 @@ describe("FR-05 tri-state bisect on a real git history", () => {
       const tri = await runBisect(opts());
       expect(tri.status).toBe("FOUND");
       expect(tri.culprit_sha).toBe(shas[7] as string);
+      expect(tri.candidate_shas).toEqual([]);
       expect(Bisect.safeParse(tri).success).toBe(true);
 
       const naive = await runBisect({ ...opts(), predicate: "naive" });
@@ -136,6 +147,10 @@ describe("FR-05 tri-state bisect on a real git history", () => {
       expect(b.status).toBe("INCONCLUSIVE_SKIPPED");
       expect(b.culprit_sha).toBeNull();
       expect(b.counts.skip).toBeGreaterThanOrEqual(1);
+      expect(b.candidate_shas.length).toBeGreaterThan(0);
+      expect(b.candidate_shas).toContain(amb[2] as string);
+      for (const s of b.candidate_shas) expect(amb).toContain(s);
+      expect(Bisect.safeParse(b).success).toBe(true);
     },
     60_000,
   );

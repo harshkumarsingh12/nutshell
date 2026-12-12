@@ -4,6 +4,7 @@
   "bad_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "culprit_sha": "cccccccccccccccccccccccccccccccccccccccc",
   "status": "FOUND",
+  "candidate_shas": [],
   "steps": [
     {
       "sha": "cccccccccccccccccccccccccccccccccccccccc",
