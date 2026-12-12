@@ -67,6 +67,28 @@
       "final_lines": 2201,
       "verdict": "CANNOT_REPRODUCE",
       "synthetic": true
+    },
+    {
+      "commit_sha": "b38a50da749b",
+      "timestamp": "2026-12-12T16:03:02.609Z",
+      "bug_id": "reserve-1",
+      "tool": "nutshell",
+      "signature_integrity": true,
+      "executions": 20,
+      "final_lines": 1,
+      "verdict": "DETERMINISTIC_PROVEN",
+      "synthetic": false
+    },
+    {
+      "commit_sha": "b38a50da749b",
+      "timestamp": "2026-12-12T16:03:12.464Z",
+      "bug_id": "reserve-1",
+      "tool": "baseline",
+      "signature_integrity": true,
+      "executions": 14,
+      "final_lines": 1,
+      "verdict": "FOUND",
+      "synthetic": false
     }
   ]
 }
