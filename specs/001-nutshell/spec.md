@@ -123,7 +123,7 @@ so that the post is all-or-nothing. If GitHub is unreachable, the brief is writt
 - Given a reproducer hash absent from the body, When the tool runs, Then it returns `HASH_MISMATCH` and posts nothing.
 - Given GitHub returns 5xx, When the tool runs, Then it returns `GITHUB_ERROR` with `fallback_path`.
 
-Owner: Sristee · Test: `guard/test/guard.test.ts` · Status: Todo
+Owner: Sristee · Test: `guard/test/guard.test.ts` · Status: Done
 
 ### FR-09 Stale-HEAD rejection and agent re-verification
 If live HEAD differs from `bound_head_sha`, `guard` returns `STALE_APPROVAL_REJECTED`, even after a human clicked
@@ -134,7 +134,7 @@ Allow. The agent then re-runs steps 2-5 against the new HEAD and asks for a fres
 - Given that refusal, When the agent continues, Then it re-runs baseline, reduction, bisect and brief against the new
   HEAD and requests approval again (the recovery drill).
 
-Owner: Harsh (drill), Sristee (guard check) · Test: `guard/test/guard.test.ts` · Status: Todo
+Owner: Harsh (drill), Sristee (guard check) · Test: `guard/test/guard.test.ts` · Status: Done (guard check); drill: see #21
 
 ### FR-10 Repo allow-list
 `guard` refuses any write to a repo not in `ALLOWED_TARGET_REPOS` (comma-separated `owner/name`, exact match,
@@ -143,7 +143,7 @@ case-insensitive).
 - Given `ALLOWED_TARGET_REPOS=team/fork-a`, When a post targets `upstream/lib`, Then it returns `REPO_NOT_ALLOWED`.
 - Given an empty or missing `ALLOWED_TARGET_REPOS`, When any post runs, Then it is refused (fail closed).
 
-Owner: Sristee · Test: `guard/test/guard.test.ts` · Status: Todo
+Owner: Sristee · Test: `guard/test/guard.test.ts` · Status: Done
 
 ### FR-11 Fixture and fork setup
 Three real bugs plus three reserves are pinned in `benchmark/bug_corpus.json`. Each is forked, has Issues enabled

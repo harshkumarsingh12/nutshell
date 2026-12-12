@@ -26,6 +26,6 @@ Deadline 12 Dec 2026 23:59 IST. Upload by 20:59 IST.
 
 ## Safety
 
-- [ ] `gitleaks` clean on full history (NFR-02)
+- [x] `gitleaks` clean on full history (NFR-02)
 - [ ] Only our forks touched; no upstream issues, comments or PRs
 - [ ] `git log --format=%B | grep -iE 'co-authored-by|generated with'` returns nothing (NFR-06)
