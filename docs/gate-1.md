@@ -12,11 +12,11 @@ No sandbox, egress restriction or offline execution claim applies.
 |---|---|
 | Local prerequisites | [MEASURED] Bun 1.4.5 passed `bun install --frozen-lockfile`, `bun core/src/cli.ts --help`, lint, typecheck and guard tests. |
 | TrueForge UI | [MEASURED] `bunx @truefoundry/trueforge@latest` resolved to 0.189.0 and ran under Node 24.19.0. GET http://localhost:8790 returned HTTP 200. |
-| Direct model tool call | [MEASURED] Groq `openai/gpt-oss-20b` completed a `ping` tool round trip with `pong`. [UNVERIFIED] Tool calling through TrueForge. |
+| Direct model tool call | [MEASURED] Groq `openai/gpt-oss-20b` completed a `ping` tool round trip with `pong`. Not yet verified: Tool calling through TrueForge. |
 | Direct guard discovery | [MEASURED] With a blank GitHub token, `bun guard/src/server.ts` served HTTP MCP. `initialize` returned 200, `notifications/initialized` 202 and `tools/list` 200 with `post_verified_report` and `get_live_head`. Neither tool was invoked. |
 | TrueForge guard registration | [MEASURED] POST to `/api/v1/settings/mcp-servers` for `http://localhost:8800/mcp` returned HTTP 400, `Outbound URL blocked for host "localhost"`. TrueForge could not list the tools. Transport compatibility remains unverified. |
-| Daytona | [MEASURED] Authenticated `GET /api/sandbox` returned HTTP 200. [UNVERIFIED] Environment build, required build hosts, in-sandbox `bun --version`, `python3 --version`, CLI help and `unshare -rn`. |
-| GitHub catalog MCP | [UNVERIFIED] Reading a fork issue through TrueForge. |
+| Daytona | [MEASURED] Authenticated `GET /api/sandbox` returned HTTP 200. Not yet verified: Environment build, required build hosts, in-sandbox `bun --version`, `python3 --version`, CLI help and `unshare -rn`. |
+| GitHub catalog MCP | Not yet verified: Reading a fork issue through TrueForge. |
 
 ## Run a trusted reproduction locally
 
