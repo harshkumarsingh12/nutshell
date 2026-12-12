@@ -3,7 +3,7 @@
   "description": "Shrinks a huge crashing input to a minimal reproducer with the same failure signature, bisects to the culprit commit, bounds flakiness, and posts a verified brief only after human approval.",
   "manifest": {
     "model": { "type": "fixed", "name": "TBD-at-gate-1-free-open-model" },
-    "instructions": "<injected from agent/instructions.md by scripts/bootstrap-trueforge.ts>",
+    "instructions": "<offline preview only: bun scripts/full-agent.ts provider/model>",
     "mcp_servers": [
       { "name": "github", "enable_tools": ["@read-only"] },
       {
