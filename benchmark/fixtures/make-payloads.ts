@@ -39,4 +39,13 @@ t.push(
 );
 for (let i = 90; i < 160; i++) filler(`pkg${i}`, 12);
 await Bun.write(`${import.meta.dir}/tomlkit-571/payload.toml`, `${t.join("\n")}\n`);
-console.log(`markdown ${md.length} lines, toml ${t.length} lines`);
+
+// SYNTHETIC flaky fixture (bug-3): ~2,200 lines of log records with one race trigger buried inside.
+const f: string[] = ["# SYNTHETIC event log fixture for flaky-synth (bug-3)"];
+for (let i = 0; i < 2200; i++) {
+  if (i === 1340) f.push("EVENT_RETRY_RACE: shard=7");
+  else f.push(`event_${i}: status=ok worker=${i % 8} latency_ms=${(i * 13) % 97}`);
+}
+await Bun.write(`${import.meta.dir}/flaky-synth/payload.txt`, `${f.join("\n")}\n`);
+
+console.log(`markdown ${md.length} lines, toml ${t.length} lines, flaky ${f.length} lines`);
