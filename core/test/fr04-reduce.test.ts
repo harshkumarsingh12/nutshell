@@ -75,8 +75,4 @@ describe("FR-04 hybrid reduction", () => {
     );
     expect(llmBudgetExceeded(ledger)).toMatch(/budget/);
   });
-
-  test.todo(
-    "FR-04: Given the LLM proposes zero valid candidates, When reduction runs, Then ddmin still runs on the original input",
-  );
 });
