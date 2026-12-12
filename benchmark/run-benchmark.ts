@@ -145,7 +145,7 @@ export function formatMarkdownTable(runs: BenchmarkEntry[]): string {
       "| Metric | Nutshell | Plain ddmin + bisect baseline | Winner |",
       "|---|---|---|---|",
       `| Signature integrity of the final repro | ${fmtRate(n)} | ${fmtRate(b)} | ${both ? compareMetric(n.integrityPass / n.count, b.integrityPass / b.count, true) : "-"} |`,
-      `| Sandbox executions to minimal repro (mean) | ${fmtNum(n, n.meanExecutions)} | ${fmtNum(b, b.meanExecutions)} | ${both ? compareMetric(n.meanExecutions, b.meanExecutions, false) : "-"} |`,
+      `| Candidate executions to minimal repro (mean) | ${fmtNum(n, n.meanExecutions)} | ${fmtNum(b, b.meanExecutions)} | ${both ? compareMetric(n.meanExecutions, b.meanExecutions, false) : "-"} |`,
       `| Final reproducer lines (mean) | ${fmtNum(n, n.meanFinalLines)} | ${fmtNum(b, b.meanFinalLines)} | ${both ? compareMetric(n.meanFinalLines, b.meanFinalLines, false) : "-"} |`,
       `| Flake verdict honesty (\`FLAKY_BOUNDED\`) | ${n.flakyTotalCount ? `${n.flakyBoundedCount}/${n.flakyTotalCount} \`[MEASURED]\`` : "n/a"} | ${b.flakyTotalCount ? `${b.flakyBoundedCount}/${b.flakyTotalCount} \`[MEASURED]\`` : "0 (no flake bound)"} | ${both ? compareMetric(n.flakyBoundedCount, b.flakyBoundedCount, true) : "-"} |`,
     ].join("\n") + syntheticNote
@@ -339,7 +339,7 @@ export async function runBaselineOnBug(
     timestamp: new Date().toISOString(),
     bug_id: bug.id,
     tool: "baseline",
-    signature_integrity: Boolean(parsed.signature_integrity),
+    signature_integrity: parsed.signature_integrity ?? null,
     executions: Number(parsed.executions ?? 0),
     final_lines: Number(parsed.final_lines ?? 0),
     verdict: String(parsed.verdict ?? "UNKNOWN"),
