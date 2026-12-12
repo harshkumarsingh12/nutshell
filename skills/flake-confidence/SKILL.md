@@ -9,10 +9,13 @@ description: Use after bisect, or whenever runs disagree. Runs repeated trials o
 
 ```bash
 bun /opt/nutshell/core/src/cli.ts flake \
-  --repo-dir <target checkout> --culprit <sha> --parent <sha> \
-  --baseline baseline_signature.json --cmd "<minimal repro command>" \
-  --runs 10 --flaky-runs 40 --out verdict.json
+  --repo-dir <target checkout> --cmd "python repro.py {input}" --env "PYTHONPATH={repo}" \
+  --culprit <culprit_sha from bisect.json> --input minimal_repro.<ext> \
+  --baseline baseline_signature.json --runs 10 --flaky-runs 40 --out verdict.json
 ```
+
+`--parent` defaults to `<culprit>^`. With no culprit (flaky input, no bisect), add `--no-checkout` to run the current
+tree only. The command restores the original branch when it finishes.
 
 The command runs 10 trials on each commit first. If the culprit is not 10/10 exact failures or the parent is not
 10/10 clean passes, it continues to 30-40 trials and computes a bound.
