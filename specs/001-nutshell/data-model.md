@@ -40,7 +40,9 @@ matches.
 ## Bisect
 
 `repo`, `good_sha`, `bad_sha`, `culprit_sha` (null unless `FOUND`), `status` (`FOUND` | `INCONCLUSIVE_SKIPPED` |
-`NOT_BISECTED`), `steps[]` (`sha`, `outcome` good/bad/skip, `reason`, `signature_sha256`), `counts` (good, bad, skip).
+`NOT_BISECTED`), `candidate_shas[]` (the commits git could not tell apart, from "The first bad commit could be any
+of:"; empty unless `INCONCLUSIVE_SKIPPED`), `steps[]` (`sha`, `outcome` good/bad/skip, `reason`,
+`signature_sha256`), `counts` (good, bad, skip).
 
 ## Verdict
 

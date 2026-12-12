@@ -107,6 +107,7 @@ describe("FR-05 tri-state bisect on a real git history", () => {
       const tri = await runBisect(opts());
       expect(tri.status).toBe("FOUND");
       expect(tri.culprit_sha).toBe(shas[7] as string);
+      expect(tri.candidate_shas).toEqual([]);
       expect(Bisect.safeParse(tri).success).toBe(true);
 
       const naive = await runBisect({ ...opts(), predicate: "naive" });
@@ -136,6 +137,10 @@ describe("FR-05 tri-state bisect on a real git history", () => {
       expect(b.status).toBe("INCONCLUSIVE_SKIPPED");
       expect(b.culprit_sha).toBeNull();
       expect(b.counts.skip).toBeGreaterThanOrEqual(1);
+      expect(b.candidate_shas.length).toBeGreaterThan(0);
+      expect(b.candidate_shas).toContain(amb[2] as string);
+      for (const s of b.candidate_shas) expect(amb).toContain(s);
+      expect(Bisect.safeParse(b).success).toBe(true);
     },
     60_000,
   );

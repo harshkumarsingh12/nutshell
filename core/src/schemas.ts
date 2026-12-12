@@ -64,6 +64,9 @@ export const Bisect = z.object({
   bad_sha: sha,
   culprit_sha: sha.nullable(),
   status: z.enum(["FOUND", "INCONCLUSIVE_SKIPPED", "NOT_BISECTED"]),
+  candidate_shas: z
+    .array(sha)
+    .describe("commits git could not tell apart; empty unless status is INCONCLUSIVE_SKIPPED"),
   steps: z.array(
     z.object({
       sha,
