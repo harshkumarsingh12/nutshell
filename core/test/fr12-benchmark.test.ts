@@ -241,6 +241,14 @@ describe("FR-12 baseline benchmark", () => {
       expect(cleanRes.verdict).toBe("CANNOT_REPRODUCE");
       expect(cleanRes.signature_integrity).toBeNull();
       expect(cleanRes.executions).toBe(1);
+      // The runner must keep that null, or an unreduced run counts as a signature-integrity failure.
+      const cleanEntry = await runBaselineOnBug(bugs[1] as CorpusBug, {
+        corpusPath,
+        reposDir,
+        commitSha: "deadbeef1234",
+      });
+      expect(cleanEntry?.verdict).toBe("CANNOT_REPRODUCE");
+      expect(cleanEntry?.signature_integrity).toBeNull();
 
       // 3. Running without --bug executes every primary corpus bug in one command.
       const proc = Bun.spawnSync([
