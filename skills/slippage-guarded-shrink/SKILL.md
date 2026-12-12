@@ -9,9 +9,10 @@ You are the Reducer. Your ideas are candidates; code decides which ones survive.
 
 ## Phase 1: semantic candidates (you)
 
-Look at the `20`-line `[DESIGN]` payload preview and the signature's `top_frames`. Propose cuts that are likely to keep
-the failure, for example "keep only the record that reaches `parse_block`". Write each candidate to a file and verify it
-against the sandbox CLI (or `core/src/cli.ts` from the repo root on the non-isolated local runner):
+Follow [`agent/reducer-prompt.md`](../../agent/reducer-prompt.md). Look at the `20`-line `[DESIGN]` payload preview
+and the signature's `top_frames`. Propose cuts that are likely to keep the failure, for example "keep only the record
+that reaches `parse_block`". Write each candidate to a file and verify it against the sandbox CLI (or `core/src/cli.ts`
+from the repo root on the non-isolated local runner):
 
 ```bash
 bun /opt/nutshell/core/src/cli.ts reduce --verify <candidate file> \
