@@ -41,15 +41,31 @@ describe("FR-12 baseline benchmark", () => {
     expect(saved?.verdict).toBe("DETERMINISTIC_PROVEN");
   });
 
-  test("FR-12: Given the plain baseline, When it reduces, Then it accepts any non-zero exit (that is the point of the comparison)", () => {
+  // Needs benchmark/plain-ddmin-bisect.ts (#23).
+  test.todo(
+    "FR-12: Given the plain baseline, When it reduces, Then it accepts any non-zero exit (that is the point of the comparison)",
+  );
+
+  test("FR-12: Given runs with and without a reduction, When the table renders, Then integrity and means cover only reduced runs", () => {
     const runs: BenchmarkEntry[] = [
       sample({ bug_id: "bug-1", tool: "nutshell", signature_integrity: true, executions: 50, final_lines: 5 }),
+      sample({
+        bug_id: "bug-3",
+        tool: "nutshell",
+        signature_integrity: null,
+        executions: 30,
+        final_lines: 2201,
+        verdict: "FLAKY_BOUNDED",
+        synthetic: true,
+      }),
       sample({ bug_id: "bug-1", tool: "baseline", signature_integrity: false, executions: 25, final_lines: 1 }),
     ];
     const md = formatMarkdownTable(runs);
     expect(md).toContain("[MEASURED]");
     expect(md).toContain("1/1 (100%)");
     expect(md).toContain("0/1 (0%)");
+    expect(md).toContain("| 50.0 `[MEASURED]` |");
+    expect(md).toContain("SYNTHETIC");
   });
 
   test("FR-12: Given the baseline ties or wins on a metric, When reported, Then the tie or loss is shown as is", () => {

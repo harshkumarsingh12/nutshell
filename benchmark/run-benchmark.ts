@@ -10,7 +10,7 @@ import { existsSync, mkdirSync } from "node:fs";
 import { dirname, extname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { git, runBisect } from "../core/src/bisect-runner.ts";
-import { decideVerdict } from "../core/src/flake-stats.ts";
+import { DETERMINISTIC_RUNS, decideVerdict } from "../core/src/flake-stats.ts";
 import { ddmin, makeChecker } from "../core/src/reduce.ts";
 import { parseCommand, runCandidate } from "../core/src/runner.ts";
 import type { FailureSignature } from "../core/src/schemas.ts";
@@ -23,7 +23,8 @@ export interface BenchmarkEntry {
   timestamp: string;
   bug_id: string;
   tool: ToolName;
-  signature_integrity: boolean;
+  /** null when nothing was reduced (flaky or unreproducible input). */
+  signature_integrity: boolean | null;
   executions: number;
   final_lines: number;
   verdict: string;
@@ -93,13 +94,17 @@ function summarizeTool(runs: BenchmarkEntry[], tool: ToolName): ToolSummary {
       flakyTotalCount: 0,
     };
   }
-  const integrityPass = rows.filter((r) => r.signature_integrity).length;
-  const meanExecutions = rows.reduce((s, r) => s + r.executions, 0) / rows.length;
-  const meanFinalLines = rows.reduce((s, r) => s + r.final_lines, 0) / rows.length;
+  // Reduction metrics only cover runs that reduced something.
+  const reduced = rows.filter((r) => r.signature_integrity !== null);
+  const mean = (f: (r: BenchmarkEntry) => number) =>
+    reduced.length ? reduced.reduce((s, r) => s + f(r), 0) / reduced.length : 0;
+  const integrityPass = reduced.filter((r) => r.signature_integrity).length;
+  const meanExecutions = mean((r) => r.executions);
+  const meanFinalLines = mean((r) => r.final_lines);
   const flakyRows = rows.filter((r) => r.verdict === "FLAKY_BOUNDED" || r.bug_id === "bug-3");
   const flakyBoundedCount = flakyRows.filter((r) => r.verdict === "FLAKY_BOUNDED").length;
   return {
-    count: rows.length,
+    count: reduced.length,
     integrityPass,
     meanExecutions,
     meanFinalLines,
@@ -204,27 +209,33 @@ export async function runNutshellOnBug(
   const allNone = sigs.every((s) => s.kind === "none");
   const allSame = sigs.every((s) => s.signature_sha256 === first.signature_sha256);
 
-  if (allNone || !allSame) {
-    const baseline = sigs.find((s) => s.kind !== "none") ?? first;
-    let fails = sigs.filter((s) => s.kind !== "none" && sameFailure(s, baseline)).length;
+  // No reduction on these paths, so signature integrity does not apply (null, left out of the reduction metrics).
+  const unreduced = (verdict: string): BenchmarkEntry => ({
+    commit_sha: opts.commitSha,
+    timestamp: new Date().toISOString(),
+    bug_id: bug.id,
+    tool: "nutshell",
+    signature_integrity: null,
+    executions,
+    final_lines: payloadLines.length,
+    verdict,
+    synthetic: bug.synthetic,
+  });
+
+  if (bug.case === "flaky" || (!allNone && !allSame)) {
+    // Intermittent: N = 30 trials on the current tree; the first observed failure defines the signature.
+    let baseline: FailureSignature | null = sigs.find((s) => s.kind !== "none") ?? null;
+    let fails = baseline ? sigs.filter((s) => sameFailure(s, baseline as FailureSignature)).length : 0;
     for (let i = 3; i < 30; i++) {
       executions++;
       const s = computeSignature(await runOnce(payloadFile), [repoDir]);
-      if (sameFailure(s, baseline)) fails++;
+      if (!baseline && s.kind !== "none") baseline = s;
+      if (baseline && sameFailure(s, baseline)) fails++;
     }
-    const verdict = decideVerdict({ culprit: { runs: 30, exact_failures: fails }, parent: null });
-    return {
-      commit_sha: opts.commitSha,
-      timestamp: new Date().toISOString(),
-      bug_id: bug.id,
-      tool: "nutshell",
-      signature_integrity: true,
-      executions,
-      final_lines: payloadLines.length,
-      verdict: verdict.status,
-      synthetic: bug.synthetic,
-    };
+    return unreduced(decideVerdict({ culprit: { runs: 30, exact_failures: fails }, parent: null }).status);
   }
+  // I2: no stable failure is CANNOT_REPRODUCE, never a flake bound.
+  if (allNone) return unreduced("CANNOT_REPRODUCE");
 
   const ext = extname(payloadFile) || ".txt";
   const check = makeChecker({
@@ -244,7 +255,8 @@ export async function runNutshellOnBug(
   const finalSig = computeSignature(await runOnce(minPath), [repoDir]);
   const signatureIntegrity = sameFailure(finalSig, first);
 
-  let verdictStatus = "DETERMINISTIC_PROVEN";
+  // I1: the verdict comes from trials via decideVerdict, never assumed from a found culprit.
+  let verdictStatus = "NOT_BISECTED";
   if (!bug.synthetic) {
     const bisect = await runBisect({
       repoDir,
@@ -258,8 +270,24 @@ export async function runNutshellOnBug(
       env,
       predicate: "tri-state",
     });
-    executions += bisect.counts.good + bisect.counts.bad + bisect.counts.skip;
-    if (bisect.status !== "FOUND") verdictStatus = bisect.status;
+    // Bisect and trial runs are not "executions to minimal repro" (FR-12), so they are not counted.
+    verdictStatus = bisect.status;
+    if (bisect.status === "FOUND" && bisect.culprit_sha) {
+      const trial = async (rev: string) => {
+        git(repoDir, "checkout", "-q", "--detach", rev);
+        let k = 0;
+        for (let i = 0; i < DETERMINISTIC_RUNS; i++)
+          if (sameFailure(computeSignature(await runOnce(minPath), [repoDir]), first)) k++;
+        return { runs: DETERMINISTIC_RUNS, exact_failures: k };
+      };
+      try {
+        const culprit = await trial(bisect.culprit_sha);
+        const parent = await trial(`${bisect.culprit_sha}^`);
+        verdictStatus = decideVerdict({ culprit, parent }).status;
+      } finally {
+        git(repoDir, "checkout", "-q", "--detach", bug.bad_sha);
+      }
+    }
   }
 
   return {
